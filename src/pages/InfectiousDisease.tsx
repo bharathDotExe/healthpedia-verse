@@ -5,7 +5,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import SearchBar from "@/components/ui/SearchBar";
 import { viruses, searchMedicalData } from "@/lib/data";
-import { Microscope, ChevronRight, Bug, Bacteria, TestTube } from "lucide-react";
+import { Microscope, ChevronRight, Bug, Virus, TestTube } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 // Create a simplified infectious disease interface for now
@@ -154,9 +154,9 @@ const InfectiousDisease = () => {
   const getCategoryIcon = (category: string) => {
     switch(category) {
       case "bacterial":
-        return <Bacteria size={24} />;
+        return <Bug size={24} />; // Changed from Bacteria to Bug
       case "viral":
-        return <Bug size={24} />;
+        return <Virus size={24} />;
       case "fungal":
         return <TestTube size={24} />;
       case "parasitic":
