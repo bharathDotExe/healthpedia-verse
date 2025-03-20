@@ -30,10 +30,11 @@ const Categories = () => {
             iconClassName="bg-green-50 text-green-500"
           />
           
+          {/* Changed from Activity to Bug icon */}
           <CategoryCard
             title="Viruses"
             description="Understand viruses, their transmission, and how to protect yourself."
-            icon={<Bug size={28} />} {/* Changed from Activity to Bug */}
+            icon={<Bug size={28} />}
             link="/viruses"
             iconClassName="bg-purple-50 text-purple-500"
           />
