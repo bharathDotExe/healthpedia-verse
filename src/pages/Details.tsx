@@ -8,7 +8,7 @@ import {
   ChevronRight, 
   Heart, 
   Pill, 
-  Virus, 
+  Bug, // Using Bug icon instead of Virus
   ChevronLeft, 
   AlertCircle, 
   CheckCircle, 
@@ -86,7 +86,7 @@ const Details = () => {
       case "medication":
         return <Pill size={24} />;
       case "virus":
-        return <Virus size={24} />;
+        return <Bug size={24} />; // Using Bug icon instead of Virus
       default:
         return <Info size={24} />;
     }
