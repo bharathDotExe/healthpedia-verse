@@ -1,9 +1,14 @@
+
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
+import Diseases from "./pages/Diseases";
+import Medications from "./pages/Medications";
+import Viruses from "./pages/Viruses";
+import Details from "./pages/Details";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -16,7 +21,10 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="/diseases" element={<Diseases />} />
+          <Route path="/medications" element={<Medications />} />
+          <Route path="/viruses" element={<Viruses />} />
+          <Route path="/details/:type/:id" element={<Details />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
