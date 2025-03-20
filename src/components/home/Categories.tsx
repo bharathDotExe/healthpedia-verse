@@ -1,5 +1,5 @@
 
-import { Heart, Pill, Bug } from "lucide-react"; // Changed from Activity to Bug
+import { Heart, Pill, Bug, Microscope } from "lucide-react"; // Added Microscope icon
 import CategoryCard from "@/components/ui/CategoryCard";
 
 const Categories = () => {
@@ -13,7 +13,7 @@ const Categories = () => {
           </p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <CategoryCard
             title="Diseases"
             description="Learn about symptoms, causes, and preventive measures for various diseases."
@@ -37,6 +37,15 @@ const Categories = () => {
             icon={<Bug size={28} />}
             link="/viruses"
             iconClassName="bg-purple-50 text-purple-500"
+          />
+          
+          {/* New category for Infectious Diseases */}
+          <CategoryCard
+            title="Infectious Diseases"
+            description="Comprehensive information about bacterial, viral, and fungal infectious diseases."
+            icon={<Microscope size={28} />}
+            link="/infectious-diseases"
+            iconClassName="bg-blue-50 text-blue-500"
           />
         </div>
       </div>

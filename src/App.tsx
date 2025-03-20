@@ -8,6 +8,7 @@ import Index from "./pages/Index";
 import Diseases from "./pages/Diseases";
 import Medications from "./pages/Medications";
 import Viruses from "./pages/Viruses";
+import InfectiousDisease from "./pages/InfectiousDisease";
 import Details from "./pages/Details";
 import NotFound from "./pages/NotFound";
 
@@ -24,6 +25,7 @@ const App = () => (
           <Route path="/diseases" element={<Diseases />} />
           <Route path="/medications" element={<Medications />} />
           <Route path="/viruses" element={<Viruses />} />
+          <Route path="/infectious-diseases" element={<InfectiousDisease />} />
           <Route path="/details/:type/:id" element={<Details />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
