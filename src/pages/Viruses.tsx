@@ -5,7 +5,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import SearchBar from "@/components/ui/SearchBar";
 import { viruses, searchMedicalData } from "@/lib/data";
-import { Activity, ChevronRight, Virus } from "lucide-react";
+import { Activity, ChevronRight, Bug } from "lucide-react"; // Replaced Virus with Bug
 import { cn } from "@/lib/utils";
 
 const Viruses = () => {
@@ -111,7 +111,7 @@ const Viruses = () => {
                 >
                   <div className="flex justify-between items-start mb-4">
                     <div className="w-12 h-12 rounded-xl bg-purple-50 text-purple-500 flex items-center justify-center">
-                      <Virus size={24} />
+                      <Bug size={24} /> {/* Replaced Virus with Bug */}
                     </div>
                     <span className="text-sm text-gray-500">Virus</span>
                   </div>
@@ -155,7 +155,7 @@ const Viruses = () => {
             {filteredViruses.length === 0 && !isSearching && (
               <div className="text-center py-12">
                 <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
-                  <Virus size={24} className="text-gray-400" />
+                  <Bug size={24} className="text-gray-400" /> {/* Replaced Virus with Bug */}
                 </div>
                 <h3 className="text-xl font-medium mb-2">No viruses found</h3>
                 <p className="text-gray-600 max-w-md mx-auto">

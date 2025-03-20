@@ -1,5 +1,5 @@
 
-import { Heart, Pill, Activity } from "lucide-react";
+import { Heart, Pill, Bug } from "lucide-react"; // Changed from Activity to Bug
 import CategoryCard from "@/components/ui/CategoryCard";
 
 const Categories = () => {
@@ -33,7 +33,7 @@ const Categories = () => {
           <CategoryCard
             title="Viruses"
             description="Understand viruses, their transmission, and how to protect yourself."
-            icon={<Activity size={28} />}
+            icon={<Bug size={28} />} {/* Changed from Activity to Bug */}
             link="/viruses"
             iconClassName="bg-purple-50 text-purple-500"
           />
