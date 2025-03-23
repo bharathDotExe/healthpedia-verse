@@ -1,4 +1,3 @@
-
 // Sample data for diseases, medications, and viruses
 export interface Disease {
   id: string;
@@ -31,7 +30,7 @@ export interface Virus {
   treatment: string;
 }
 
-// Sample Diseases
+// Sample Diseases - First our original set
 export const diseases: Disease[] = [
   {
     id: "diabetes",
@@ -242,7 +241,123 @@ export const diseases: Disease[] = [
   }
 ];
 
-// Sample Medications
+// Additional Diseases - Adding many more
+export const additionalDiseases: Disease[] = [
+  {
+    id: "parkinsons",
+    name: "Parkinson's Disease",
+    description: "A progressive nervous system disorder that affects movement and often includes tremors.",
+    symptoms: [
+      "Tremor in hands, arms, legs, or head",
+      "Slowed movement (bradykinesia)",
+      "Rigid muscles",
+      "Impaired posture and balance",
+      "Loss of automatic movements",
+      "Speech changes",
+      "Writing changes"
+    ],
+    causes: [
+      "Genetic mutations",
+      "Environmental triggers",
+      "Presence of Lewy bodies",
+      "Alpha-synuclein found in Lewy bodies"
+    ],
+    precautions: [
+      "Regular exercise",
+      "Balanced diet",
+      "Regular medical check-ups",
+      "Fall prevention strategies",
+      "Cognitive activities"
+    ],
+    treatmentOptions: [
+      "Carbidopa-levodopa",
+      "Dopamine agonists",
+      "MAO B inhibitors",
+      "Catechol O-methyltransferase (COMT) inhibitors",
+      "Deep brain stimulation"
+    ]
+  },
+  {
+    id: "alzheimers",
+    name: "Alzheimer's Disease",
+    description: "A progressive disorder that causes brain cells to degenerate and die, leading to memory loss and cognitive decline.",
+    symptoms: [
+      "Memory loss",
+      "Difficulty thinking and reasoning",
+      "Making judgments and decisions",
+      "Planning and performing familiar tasks",
+      "Changes in personality and behavior",
+      "Paranoia and delusions",
+      "Loss of independence"
+    ],
+    causes: [
+      "Combination of genetic, lifestyle, and environmental factors",
+      "Plaques of beta-amyloid protein fragments",
+      "Tangles of tau protein",
+      "Loss of connection between neurons"
+    ],
+    precautions: [
+      "Regular physical exercise",
+      "Healthy diet",
+      "Social engagement",
+      "Mental stimulation",
+      "Quality sleep",
+      "Stress management"
+    ],
+    treatmentOptions: [
+      "Cholinesterase inhibitors",
+      "Memantine",
+      "Antidepressants",
+      "Anxiolytics",
+      "Cognitive rehabilitation",
+      "Occupational therapy"
+    ]
+  },
+  {
+    id: "multiple-sclerosis",
+    name: "Multiple Sclerosis",
+    description: "A potentially disabling disease of the brain and spinal cord where the immune system attacks the protective sheath that covers nerve fibers.",
+    symptoms: [
+      "Numbness or weakness in limbs",
+      "Electric-shock sensations with certain neck movements",
+      "Tremor, lack of coordination or unsteady gait",
+      "Vision problems",
+      "Slurred speech",
+      "Fatigue",
+      "Dizziness"
+    ],
+    causes: [
+      "Autoimmune disorder",
+      "Genetic factors",
+      "Environmental factors",
+      "Vitamin D deficiency",
+      "Smoking"
+    ],
+    precautions: [
+      "Vitamin D supplementation",
+      "Not smoking",
+      "Regular exercise",
+      "Stress management",
+      "Healthy diet"
+    ],
+    treatmentOptions: [
+      "Corticosteroids",
+      "Plasma exchange",
+      "Beta interferons",
+      "Glatiramer acetate",
+      "Ocrelizumab",
+      "Physical therapy"
+    ]
+  }
+];
+
+// Combine original and additional diseases
+export const diseases: Disease[] = [
+  ...diseases,
+  ...additionalDiseases
+];
+
+// Sample Medications - First our original set
 export const medications: Medication[] = [
   {
     id: "acetaminophen",
@@ -415,7 +530,106 @@ export const medications: Medication[] = [
   }
 ];
 
-// Sample Viruses
+// Additional Medications - Adding many more
+export const additionalMedications: Medication[] = [
+  {
+    id: "losartan",
+    name: "Losartan (Cozaar)",
+    description: "An angiotensin II receptor blocker (ARB) that helps lower blood pressure and protect kidney function in people with diabetes or heart failure.",
+    usageInstructions: "Take once daily with or without food. Do not discontinue without consulting your doctor, even if you feel well.",
+    whenToUse: [
+      "High blood pressure",
+      "Diabetic nephropathy",
+      "Heart failure",
+      "Stroke prevention in certain patients"
+    ],
+    sideEffects: [
+      "Dizziness",
+      "Upper respiratory infection",
+      "Stuffy nose",
+      "Back pain",
+      "Muscle cramps",
+      "Cough (less common than with ACE inhibitors)"
+    ],
+    precautions: [
+      "Contraindicated in pregnancy",
+      "Use caution in renal artery stenosis",
+      "Monitor kidney function and potassium levels",
+      "May cause hypotension, especially with diuretics",
+      "Tell your doctor about all medications you take"
+    ],
+    dosageInfo: "Initial dose for hypertension: 50 mg once daily. Maintenance dose: 25-100 mg once daily."
+  },
+  {
+    id: "fluoxetine",
+    name: "Fluoxetine (Prozac)",
+    description: "A selective serotonin reuptake inhibitor (SSRI) used to treat depression, panic disorder, OCD, bulimia nervosa, and premenstrual dysphoric disorder.",
+    usageInstructions: "Take once daily in the morning, with or without food. May take several weeks to reach full effectiveness.",
+    whenToUse: [
+      "Depression",
+      "Panic disorder",
+      "Obsessive-compulsive disorder (OCD)",
+      "Bulimia nervosa",
+      "Premenstrual dysphoric disorder (PMDD)",
+      "Treatment-resistant depression (with olanzapine)"
+    ],
+    sideEffects: [
+      "Nausea",
+      "Insomnia",
+      "Headaches",
+      "Anxiety",
+      "Drowsiness",
+      "Decreased appetite",
+      "Sexual problems"
+    ],
+    precautions: [
+      "May increase risk of suicidal thoughts in young adults",
+      "Do not use with MAO inhibitors",
+      "Use with caution in liver disease",
+      "May interact with other medications",
+      "Serotonin syndrome risk with other serotonergic drugs",
+      "Gradual discontinuation recommended"
+    ],
+    dosageInfo: "Depression: Initial dose 20 mg once daily in the morning. Maintenance dose: 20-80 mg daily."
+  },
+  {
+    id: "aspirin",
+    name: "Aspirin",
+    description: "A nonsteroidal anti-inflammatory drug (NSAID) used to treat pain, fever, and inflammation. Also used in low doses to prevent heart attacks and strokes.",
+    usageInstructions: "Take with food or milk to prevent stomach upset. Enteric-coated tablets should be swallowed whole.",
+    whenToUse: [
+      "Mild to moderate pain",
+      "Fever reduction",
+      "Inflammation",
+      "Prevention of heart attacks and strokes",
+      "Management of cardiovascular disease"
+    ],
+    sideEffects: [
+      "Stomach upset or bleeding",
+      "Heartburn",
+      "Easy bruising",
+      "Ringing in ears (tinnitus)",
+      "Allergic reactions",
+      "Increased bleeding risk"
+    ],
+    precautions: [
+      "Avoid in children with viral illnesses (risk of Reye's syndrome)",
+      "Use with caution in asthma, ulcers, or bleeding disorders",
+      "Not recommended during last trimester of pregnancy",
+      "May interact with other medications",
+      "Stop taking before surgery"
+    ],
+    dosageInfo: "Pain/fever: 325-650 mg every 4-6 hours, not exceeding 4,000 mg per day. Heart attack prevention: 81-325 mg daily."
+  }
+];
+
+// Combine original and additional medications
+export const medications: Medication[] = [
+  ...medications,
+  ...additionalMedications
+];
+
+// Sample Viruses - First our original set
 export const viruses: Virus[] = [
   {
     id: "influenza-virus",
@@ -595,6 +809,98 @@ export const viruses: Virus[] = [
     ],
     treatment: "Antiretroviral therapy (ART) can control the virus and prevent transmission. People with HIV who take ART as prescribed can achieve an undetectable viral load and live long, healthy lives. Regular medical care and monitoring are essential."
   }
+];
+
+// Additional Viruses - Adding many more
+export const additionalViruses: Virus[] = [
+  {
+    id: "measles-virus",
+    name: "Measles Virus",
+    description: "A highly contagious virus that causes measles, characterized by a distinctive rash and fever. Vaccination has significantly reduced its prevalence worldwide.",
+    symptoms: [
+      "High fever",
+      "Cough",
+      "Runny nose",
+      "Red, watery eyes",
+      "White spots in mouth (Koplik spots)",
+      "Distinctive red rash starting on face and spreading downward"
+    ],
+    transmission: [
+      "Airborne droplets from coughs and sneezes",
+      "Direct contact with infected fluids",
+      "Can remain contagious in air for up to two hours",
+      "Extremely contagious - infects about 90% of susceptible people"
+    ],
+    prevention: [
+      "MMR (measles, mumps, rubella) vaccination",
+      "Isolation of infected individuals",
+      "Good hygiene practices",
+      "Post-exposure prophylaxis with vaccine or immunoglobulin"
+    ],
+    treatment: "No specific antiviral treatment exists. Supportive care includes rest, fluids, fever reducers, vitamin A supplementation in certain populations, and management of complications."
+  },
+  {
+    id: "ebola-virus",
+    name: "Ebola Virus",
+    description: "A rare but severe, often fatal illness in humans that causes hemorrhagic fever with initial flu-like symptoms followed by vomiting, diarrhea, and both internal and external bleeding.",
+    symptoms: [
+      "Sudden onset of fever",
+      "Severe headache",
+      "Muscle pain",
+      "Fatigue",
+      "Vomiting and diarrhea",
+      "Unexplained hemorrhaging",
+      "Impaired kidney and liver function"
+    ],
+    transmission: [
+      "Direct contact with body fluids of infected people",
+      "Contact with infected animals",
+      "Contaminated objects like needles",
+      "Handling bodies of those who died from Ebola",
+      "Sexual transmission possible for weeks after recovery"
+    ],
+    prevention: [
+      "Avoid contact with infected people or animals",
+      "Healthcare workers should use proper protective equipment",
+      "Regular handwashing",
+      "Properly cook animal products before consumption",
+      "Ebola vaccines in clinical trials and emergency use"
+    ],
+    treatment: "Supportive care to maintain fluid balance, oxygen status, blood pressure, and treat complications. Experimental treatments include monoclonal antibodies and antiviral drugs."
+  },
+  {
+    id: "poliovirus",
+    name: "Poliovirus",
+    description: "A highly infectious virus that can cause paralysis and primarily affects children under 5 years of age. Global eradication efforts have significantly reduced its prevalence.",
+    symptoms: [
+      "Most infections are asymptomatic",
+      "Mild fever",
+      "Sore throat",
+      "Headache",
+      "Nausea",
+      "Abdominal pain",
+      "Limb paralysis in severe cases"
+    ],
+    transmission: [
+      "Fecal-oral route through contaminated water or food",
+      "Person-to-person contact",
+      "Infected saliva",
+      "Most contagious 7-10 days before and after symptom onset"
+    ],
+    prevention: [
+      "Polio vaccination (IPV or OPV)",
+      "Good hygiene and sanitation",
+      "Clean drinking water",
+      "Global eradication initiatives"
+    ],
+    treatment: "No specific treatment for polio. Supportive care includes pain relievers, ventilator support for breathing difficulties, physical therapy, and assistive devices for paralysis cases."
+  }
+];
+
+// Combine original and additional viruses
+export const viruses: Virus[] = [
+  ...viruses,
+  ...additionalViruses
 ];
 
 // Search function to find items across all datasets
