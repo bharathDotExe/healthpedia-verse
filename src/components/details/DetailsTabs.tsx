@@ -13,14 +13,16 @@ interface DetailsTabsProps {
 
 const DetailsTabs = ({ tabs, activeTab, setActiveTab, colorClass }: DetailsTabsProps) => {
   return (
-    <div className="flex overflow-x-auto pb-2 mb-6 gap-2">
+    <div className="flex overflow-x-auto pb-2 mb-6 gap-2 animate-fade-in">
       {tabs.map((tab) => (
         <button 
           key={tab.id}
           onClick={() => setActiveTab(tab.id)}
           className={cn(
-            "px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors",
-            activeTab === tab.id ? colorClass : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+            "px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 transform",
+            activeTab === tab.id 
+              ? `${colorClass} scale-105 shadow-md` 
+              : "bg-gray-100 text-gray-700 hover:bg-gray-200 hover:scale-102"
           )}
         >
           {tab.label}

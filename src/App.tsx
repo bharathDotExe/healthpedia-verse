@@ -11,6 +11,8 @@ import Viruses from "./pages/Viruses";
 import InfectiousDisease from "./pages/InfectiousDisease";
 import Details from "./pages/Details";
 import NotFound from "./pages/NotFound";
+import SymptomChecker from "./pages/SymptomChecker";
+import ChatAssistant from "./pages/ChatAssistant";
 
 const queryClient = new QueryClient();
 
@@ -27,6 +29,8 @@ const App = () => (
           <Route path="/viruses" element={<Viruses />} />
           <Route path="/infectious-diseases" element={<InfectiousDisease />} />
           <Route path="/details/:type/:id" element={<Details />} />
+          <Route path="/symptom-checker" element={<SymptomChecker />} />
+          <Route path="/chat-assistant" element={<ChatAssistant />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

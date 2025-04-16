@@ -1,0 +1,45 @@
+
+<svg width="300" height="400" viewBox="0 0 300 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Doctor's head -->
+  <circle cx="150" cy="80" r="60" fill="#FFD8B9"/>
+  <!-- Hair -->
+  <path d="M110 50C110 50 100 90 130 110C160 130 190 110 190 110C190 110 200 70 180 40C160 10 110 20 110 50Z" fill="#4B4B4B"/>
+  <!-- Eyes -->
+  <circle cx="130" cy="70" r="5" fill="#333"/>
+  <circle cx="170" cy="70" r="5" fill="#333"/>
+  <!-- Smile -->
+  <path d="M135 90C135 90 145 100 165 90" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+  <!-- Medical coat -->
+  <path d="M90 150C90 150 100 120 150 120C200 120 210 150 210 150L200 300H100L90 150Z" fill="#FFFFFF"/>
+  <path d="M90 150C90 150 100 120 150 120C200 120 210 150 210 150L200 300H100L90 150Z" stroke="#CCCCCC" stroke-width="1"/>
+  <!-- Neck -->
+  <rect x="140" y="110" width="20" height="20" fill="#FFD8B9"/>
+  <!-- Stethoscope -->
+  <path d="M120 170C120 170 130 190 150 190C170 190 180 170 180 170" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+  <path d="M150 190L150 220" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="150" cy="230" r="10" fill="#0EA5E9"/>
+  <!-- Coat details -->
+  <path d="M130 120L130 200" stroke="#CCCCCC" stroke-width="2"/>
+  <path d="M170 120L170 200" stroke="#CCCCCC" stroke-width="2"/>
+  <path d="M130 140L170 140" stroke="#CCCCCC" stroke-width="2"/>
+  <!-- Arms -->
+  <path d="M90 150L60 200L80 210L110 170" fill="#FFFFFF"/>
+  <path d="M90 150L60 200L80 210L110 170" stroke="#CCCCCC" stroke-width="1"/>
+  <path d="M210 150L240 200L220 210L190 170" fill="#FFFFFF"/>
+  <path d="M210 150L240 200L220 210L190 170" stroke="#CCCCCC" stroke-width="1"/>
+  <!-- Hand left -->
+  <circle cx="70" cy="210" r="10" fill="#FFD8B9"/>
+  <!-- Hand right -->
+  <circle cx="230" cy="210" r="10" fill="#FFD8B9"/>
+  <!-- Medical badge -->
+  <rect x="140" y="150" width="20" height="30" rx="2" fill="#0EA5E9"/>
+  <rect x="145" y="160" width="10" height="2" fill="white"/>
+  <rect x="145" y="165" width="10" height="2" fill="white"/>
+  <rect x="145" y="170" width="10" height="2" fill="white"/>
+  <!-- Pants -->
+  <path d="M100 300L90 400H130L140 300" fill="#2C3E50"/>
+  <path d="M200 300L210 400H170L160 300" fill="#2C3E50"/>
+  <!-- Shoes -->
+  <ellipse cx="110" cy="400" rx="20" ry="5" fill="#333"/>
+  <ellipse cx="190" cy="400" rx="20" ry="5" fill="#333"/>
+</svg>
