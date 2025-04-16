@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "@/components/layout/Navbar";
@@ -28,7 +27,136 @@ const Index = () => {
       <main className="flex-grow">
         <Hero />
         
-        {/* Medical Illustration Section */}
+        {/* Interactive Health Tools Section - Added right after Hero */}
+        <section className="py-12 bg-gradient-to-b from-white to-blue-50">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-10 animate-fade-in">
+              <h2 className="text-3xl font-bold mb-4">Interactive Health Tools</h2>
+              <p className="text-gray-600 max-w-2xl mx-auto">
+                Our interactive tools can help you understand your health better and provide guidance when you need it.
+              </p>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
+              <div className="group bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 animate-fade-in overflow-hidden" style={{ animationDelay: "0.2s" }}>
+                <div className="h-36 bg-gradient-to-r from-blue-400 to-medico-500 relative overflow-hidden">
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center">
+                      <Stethoscope size={32} className="text-white" />
+                    </div>
+                  </div>
+                  <div className="absolute bottom-0 left-0 w-full h-16 bg-gradient-to-t from-black/50 to-transparent"></div>
+                  <div className="absolute bottom-3 left-3 text-white">
+                    <h3 className="text-lg font-bold">Symptom Checker</h3>
+                  </div>
+                </div>
+                <div className="p-4">
+                  <p className="text-gray-600 mb-4 text-sm">
+                    Identify possible conditions based on your symptoms.
+                  </p>
+                  <Button 
+                    className="w-full bg-medico-600 hover:bg-medico-700 group-hover:translate-y-0 translate-y-1 transition-all text-sm h-9"
+                    onClick={() => navigate("/symptom-checker")}
+                  >
+                    Check Symptoms
+                    <ArrowRight className="ml-2 h-3 w-3 group-hover:translate-x-1 transition-transform" />
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="group bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 animate-fade-in overflow-hidden" style={{ animationDelay: "0.3s" }}>
+                <div className="h-36 bg-gradient-to-r from-purple-400 to-pink-500 relative overflow-hidden">
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center">
+                      <MessageSquare size={32} className="text-white" />
+                    </div>
+                  </div>
+                  <div className="absolute bottom-0 left-0 w-full h-16 bg-gradient-to-t from-black/50 to-transparent"></div>
+                  <div className="absolute bottom-3 left-3 text-white">
+                    <h3 className="text-lg font-bold">MediBot Assistant</h3>
+                  </div>
+                </div>
+                <div className="p-4">
+                  <p className="text-gray-600 mb-4 text-sm">
+                    Get answers to your health questions instantly.
+                  </p>
+                  <Button 
+                    className="w-full bg-purple-600 hover:bg-purple-700 group-hover:translate-y-0 translate-y-1 transition-all text-sm h-9"
+                    onClick={() => navigate("/chat-assistant")}
+                  >
+                    Ask MediBot
+                    <ArrowRight className="ml-2 h-3 w-3 group-hover:translate-x-1 transition-transform" />
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="group bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 animate-fade-in overflow-hidden" style={{ animationDelay: "0.4s" }}>
+                <div className="h-36 bg-gradient-to-r from-green-400 to-teal-500 relative overflow-hidden">
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center">
+                      <Calculator size={32} className="text-white" />
+                    </div>
+                  </div>
+                  <div className="absolute bottom-0 left-0 w-full h-16 bg-gradient-to-t from-black/50 to-transparent"></div>
+                  <div className="absolute bottom-3 left-3 text-white">
+                    <h3 className="text-lg font-bold">BMI Calculator</h3>
+                  </div>
+                </div>
+                <div className="p-4">
+                  <p className="text-gray-600 mb-4 text-sm">
+                    Calculate your Body Mass Index to check your weight.
+                  </p>
+                  <Button 
+                    className="w-full bg-green-600 hover:bg-green-700 group-hover:translate-y-0 translate-y-1 transition-all text-sm h-9"
+                    onClick={() => navigate("/health-tools")}
+                  >
+                    Calculate BMI
+                    <ArrowRight className="ml-2 h-3 w-3 group-hover:translate-x-1 transition-transform" />
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="group bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 animate-fade-in overflow-hidden" style={{ animationDelay: "0.5s" }}>
+                <div className="h-36 bg-gradient-to-r from-orange-400 to-red-500 relative overflow-hidden">
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center">
+                      <Flame size={32} className="text-white" />
+                    </div>
+                  </div>
+                  <div className="absolute bottom-0 left-0 w-full h-16 bg-gradient-to-t from-black/50 to-transparent"></div>
+                  <div className="absolute bottom-3 left-3 text-white">
+                    <h3 className="text-lg font-bold">Calorie Tracker</h3>
+                  </div>
+                </div>
+                <div className="p-4">
+                  <p className="text-gray-600 mb-4 text-sm">
+                    Track your daily calorie intake for a healthy diet.
+                  </p>
+                  <Button 
+                    className="w-full bg-orange-600 hover:bg-orange-700 group-hover:translate-y-0 translate-y-1 transition-all text-sm h-9"
+                    onClick={() => navigate("/health-tools?tab=calories")}
+                  >
+                    Track Calories
+                    <ArrowRight className="ml-2 h-3 w-3 group-hover:translate-x-1 transition-transform" />
+                  </Button>
+                </div>
+              </div>
+            </div>
+            
+            <div className="text-center mt-8">
+              <Button 
+                variant="outline" 
+                className="border-medico-200 text-medico-700 hover:bg-medico-50"
+                onClick={() => navigate("/health-tools")}
+              >
+                View All Health Tools
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+        </section>
+        
+        {/* Medical Illustration Section - Modified to remove buttons */}
         <section className="py-12 relative overflow-hidden">
           <div className="container mx-auto px-4">
             <div className="flex flex-col md:flex-row items-center justify-between gap-8">
@@ -53,23 +181,6 @@ const Index = () => {
                     <span>Comprehensive medical database</span>
                   </div>
                 </div>
-                
-                <div className="mt-8 flex flex-wrap gap-4">
-                  <Button 
-                    className="bg-medico-600 hover:bg-medico-700 transition-colors duration-300"
-                    onClick={() => navigate("/symptom-checker")}
-                  >
-                    Try Symptom Checker
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                  <Button 
-                    variant="outline" 
-                    className="border-medico-200 text-medico-700 hover:bg-medico-50"
-                    onClick={() => navigate("/chat-assistant")}
-                  >
-                    Learn About MediBot
-                  </Button>
-                </div>
               </div>
               
               <div className="w-full md:w-1/2">
@@ -85,7 +196,7 @@ const Index = () => {
         
         <Categories />
         
-        {/* Tools Section */}
+        {/* Tools Section - Keep this as it has different styling */}
         <section className="py-16 bg-gradient-to-b from-white to-blue-50">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12 animate-fade-in">
