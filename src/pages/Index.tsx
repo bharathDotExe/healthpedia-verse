@@ -1,5 +1,5 @@
 
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -7,7 +7,7 @@ import Hero from "@/components/home/Hero";
 import Categories from "@/components/home/Categories";
 import AnimatedDoctor from "@/components/home/AnimatedDoctor";
 import MedicalChatbot from "@/components/chatbot/MedicalChatbot";
-import { Activity, Heart, Pill, Stethoscope, CheckCircle, ArrowRight, MessageSquare, Calculator, Newspaper, Lightbulb, Flame } from "lucide-react";
+import { Activity, Heart, Pill, Stethoscope, CheckCircle, ArrowRight, MessageSquare, Calculator, Newspaper, Lightbulb, Flame, Salad } from "lucide-react";
 import InfoCard from "@/components/ui/InfoCard";
 import { Button } from "@/components/ui/button";
 import BMICalculator from "@/components/calculators/BMICalculator";
