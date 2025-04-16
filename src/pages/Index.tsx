@@ -7,7 +7,7 @@ import Hero from "@/components/home/Hero";
 import Categories from "@/components/home/Categories";
 import MedicalIllustration from "@/components/home/MedicalIllustration";
 import MedicalChatbot from "@/components/chatbot/MedicalChatbot";
-import { Activity, Heart, Pill, Stethoscope, CheckCircle, ArrowRight } from "lucide-react";
+import { Activity, Heart, Pill, Stethoscope, CheckCircle, ArrowRight, MessageSquare } from "lucide-react";
 import InfoCard from "@/components/ui/InfoCard";
 import { Button } from "@/components/ui/button";
 
