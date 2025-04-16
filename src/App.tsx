@@ -16,6 +16,7 @@ import ChatAssistant from "./pages/ChatAssistant";
 import HealthTools from "./pages/HealthTools";
 import HealthNews from "./pages/HealthNews";
 
+// Create a client
 const queryClient = new QueryClient();
 
 const App = () => (
