@@ -5,7 +5,8 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { useGLTF, OrbitControls, PresentationControls } from '@react-three/drei';
 
 const Doctor3DHead = () => {
-  const meshRef = useRef();
+  // Fix the type of meshRef to be a ref to THREE.Group
+  const meshRef = useRef<THREE.Group>(null!);
   
   // Animation for subtle breathing/movement
   useFrame((state) => {

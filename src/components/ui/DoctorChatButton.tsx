@@ -19,6 +19,7 @@ const DoctorChatButton = ({ onClick, isOpen }: DoctorChatButtonProps) => {
       className={`fixed bottom-6 right-6 z-50 flex items-center justify-center rounded-full shadow-lg transition-all duration-300 ${
         isOpen ? "w-12 h-12 bg-gray-500 rotate-45" : "w-16 h-16 bg-medico-600 hover:bg-medico-700"
       }`}
+      aria-label={isOpen ? "Close chat" : "Open chat"}
     >
       {isOpen ? (
         <span className="text-white text-xl font-bold">×</span>

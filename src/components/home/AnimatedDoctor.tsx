@@ -1,4 +1,3 @@
-
 import { useState, useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame } from '@react-three/fiber';
@@ -6,7 +5,7 @@ import { useGLTF, OrbitControls, PresentationControls, Float, Environment } from
 
 // 3D animated doctor model 
 const DoctorModel = () => {
-  const meshRef = useRef();
+  const meshRef = useRef<THREE.Group>(null!);
   
   // Animation for breathing effect
   useFrame((state) => {
@@ -85,7 +84,7 @@ const DoctorModel = () => {
 
 // Floating medical symbols
 const FloatingSymbols = () => {
-  const group = useRef();
+  const group = useRef<THREE.Group>(null!);
   
   useFrame((state) => {
     if (group.current) {
