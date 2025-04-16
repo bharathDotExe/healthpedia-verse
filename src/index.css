@@ -97,6 +97,123 @@
   }
 }
 
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-soft {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes blink {
+  0% {
+    transform: scaleY(1);
+  }
+  20% {
+    transform: scaleY(0.1);
+  }
+  40% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes smile {
+  0% {
+    d: path("M135 90C135 90 145 100 165 90");
+  }
+  50% {
+    d: path("M135 92C135 92 145 104 165 92");
+  }
+  100% {
+    d: path("M135 90C135 90 145 100 165 90");
+  }
+}
+
+@keyframes stethoscope-move {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes arm-left {
+  0% {
+    transform-origin: top right;
+    transform: rotate(0deg);
+  }
+  50% {
+    transform-origin: top right;
+    transform: rotate(5deg);
+  }
+  100% {
+    transform-origin: top right;
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes arm-right {
+  0% {
+    transform-origin: top left;
+    transform: rotate(0deg);
+  }
+  50% {
+    transform-origin: top left;
+    transform: rotate(-5deg);
+  }
+  100% {
+    transform-origin: top left;
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes hand-left {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(5px, -5px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes hand-right {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-5px, -5px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
 .glass-effect {
   @apply backdrop-blur-sm bg-white/70 dark:bg-black/70 border border-white/20 dark:border-black/20 shadow-md;
 }
@@ -111,6 +228,38 @@
 
 .fade-up {
   @apply animate-fade-up;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+.animate-blink {
+  animation: blink 5s ease-in-out infinite;
+}
+
+.animate-stethoscope-move {
+  animation: stethoscope-move 2s ease-in-out infinite;
+}
+
+.animate-arm-left {
+  animation: arm-left 2s ease-in-out infinite;
+}
+
+.animate-arm-right {
+  animation: arm-right 2s ease-in-out infinite;
+}
+
+.animate-hand-left {
+  animation: hand-left 2s ease-in-out infinite;
+}
+
+.animate-hand-right {
+  animation: hand-right 2s ease-in-out infinite;
 }
 
 @font-face {

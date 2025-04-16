@@ -13,6 +13,8 @@ import Details from "./pages/Details";
 import NotFound from "./pages/NotFound";
 import SymptomChecker from "./pages/SymptomChecker";
 import ChatAssistant from "./pages/ChatAssistant";
+import HealthTools from "./pages/HealthTools";
+import HealthNews from "./pages/HealthNews";
 
 const queryClient = new QueryClient();
 
@@ -31,6 +33,8 @@ const App = () => (
           <Route path="/details/:type/:id" element={<Details />} />
           <Route path="/symptom-checker" element={<SymptomChecker />} />
           <Route path="/chat-assistant" element={<ChatAssistant />} />
+          <Route path="/health-tools" element={<HealthTools />} />
+          <Route path="/health-news" element={<HealthNews />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

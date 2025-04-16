@@ -1,7 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Search } from "lucide-react";
+import { Menu, X, Search, Calculator, Newspaper } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -34,6 +34,8 @@ const Navbar = () => {
     { title: "Diseases", path: "/diseases" },
     { title: "Medications", path: "/medications" },
     { title: "Viruses", path: "/viruses" },
+    { title: "Health Tools", path: "/health-tools" },
+    { title: "News & Tips", path: "/health-news" },
   ];
 
   const isActive = (path: string) => location.pathname === path;
@@ -58,7 +60,7 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-6">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
@@ -77,6 +79,7 @@ const Navbar = () => {
               size="sm" 
               variant="outline" 
               className="flex items-center gap-2 rounded-full bg-white/70 hover:bg-white"
+              onClick={() => location.pathname !== "/diseases" && window.location.assign("/diseases")}
             >
               <Search size={16} />
               <span>Search</span>
