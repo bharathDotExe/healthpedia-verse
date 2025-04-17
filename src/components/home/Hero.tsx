@@ -21,6 +21,15 @@ const Hero = () => {
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
         <div className="absolute top-10 right-20 w-64 h-64 rounded-full bg-medico-100 opacity-70 blur-3xl"></div>
         <div className="absolute bottom-10 left-20 w-72 h-72 rounded-full bg-blue-100 opacity-60 blur-3xl"></div>
+        
+        {/* Medical-themed background image behind the text and search bar */}
+        <div className="absolute inset-0 opacity-10">
+          <img 
+            src="https://images.unsplash.com/photo-1530497610245-94d3c16cda28?q=80&w=2400&auto=format&fit=crop"
+            alt="Medical Background"
+            className="object-cover w-full h-full"
+          />
+        </div>
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
