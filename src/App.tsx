@@ -28,29 +28,27 @@ const queryClient = new QueryClient({
 });
 
 const App = () => (
-  <React.StrictMode>
-    <QueryClientProvider client={queryClient}>
+  <QueryClientProvider client={queryClient}>
+    <BrowserRouter>
       <TooltipProvider>
         <Toaster />
         <Sonner />
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/diseases" element={<Diseases />} />
-            <Route path="/medications" element={<Medications />} />
-            <Route path="/viruses" element={<Viruses />} />
-            <Route path="/infectious-diseases" element={<InfectiousDisease />} />
-            <Route path="/details/:type/:id" element={<Details />} />
-            <Route path="/symptom-checker" element={<SymptomChecker />} />
-            <Route path="/chat-assistant" element={<ChatAssistant />} />
-            <Route path="/health-tools" element={<HealthTools />} />
-            <Route path="/health-news" element={<HealthNews />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Index />} />
+          <Route path="/diseases" element={<Diseases />} />
+          <Route path="/medications" element={<Medications />} />
+          <Route path="/viruses" element={<Viruses />} />
+          <Route path="/infectious-diseases" element={<InfectiousDisease />} />
+          <Route path="/details/:type/:id" element={<Details />} />
+          <Route path="/symptom-checker" element={<SymptomChecker />} />
+          <Route path="/chat-assistant" element={<ChatAssistant />} />
+          <Route path="/health-tools" element={<HealthTools />} />
+          <Route path="/health-news" element={<HealthNews />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
       </TooltipProvider>
-    </QueryClientProvider>
-  </React.StrictMode>
+    </BrowserRouter>
+  </QueryClientProvider>
 );
 
 export default App;
