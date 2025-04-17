@@ -3,10 +3,11 @@ import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import BMICalculator from "@/components/calculators/BMICalculator";
-import CalorieTracker from "@/components/trackers/CalorieTracker";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Calculator, Flame } from "lucide-react";
+import { Heart, Brain, Bandage } from "lucide-react";
+import PeriodTracker from "@/components/health-tools/PeriodTracker";
+import MentalHealthScreener from "@/components/health-tools/MentalHealthScreener";
+import FirstAidHelper from "@/components/health-tools/FirstAidHelper";
 
 const HealthTools = () => {
   const navigate = useNavigate();
@@ -26,34 +27,45 @@ const HealthTools = () => {
               Interactive Health Tools
             </h1>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              Use our interactive tools to track health metrics, calculate important values, and make informed decisions about your well-being.
+              Use our interactive tools to track health metrics, assess your well-being, and access first aid information.
             </p>
           </div>
           
-          <Tabs defaultValue="bmi" className="w-full max-w-4xl mx-auto">
-            <TabsList className="w-full max-w-md mx-auto mb-8 grid grid-cols-2">
+          <Tabs defaultValue="period" className="w-full max-w-4xl mx-auto">
+            <TabsList className="w-full max-w-md mx-auto mb-8 grid grid-cols-3">
               <TabsTrigger 
-                value="bmi" 
-                className="py-3 flex items-center gap-2 data-[state=active]:bg-medico-50 data-[state=active]:text-medico-700"
+                value="period" 
+                className="py-3 flex items-center gap-2 data-[state=active]:bg-pink-50 data-[state=active]:text-pink-700"
               >
-                <Calculator className="h-4 w-4" />
-                BMI Calculator
+                <Heart className="h-4 w-4" />
+                Period Tracker
               </TabsTrigger>
               <TabsTrigger 
-                value="calories" 
-                className="py-3 flex items-center gap-2 data-[state=active]:bg-orange-50 data-[state=active]:text-orange-700"
+                value="mental" 
+                className="py-3 flex items-center gap-2 data-[state=active]:bg-purple-50 data-[state=active]:text-purple-700"
               >
-                <Flame className="h-4 w-4" />
-                Calorie Tracker
+                <Brain className="h-4 w-4" />
+                Mental Health
+              </TabsTrigger>
+              <TabsTrigger 
+                value="firstaid" 
+                className="py-3 flex items-center gap-2 data-[state=active]:bg-red-50 data-[state=active]:text-red-700"
+              >
+                <Bandage className="h-4 w-4" />
+                First Aid
               </TabsTrigger>
             </TabsList>
             
-            <TabsContent value="bmi" className="focus-visible:outline-none focus-visible:ring-0">
-              <BMICalculator />
+            <TabsContent value="period" className="focus-visible:outline-none focus-visible:ring-0">
+              <PeriodTracker />
             </TabsContent>
             
-            <TabsContent value="calories" className="focus-visible:outline-none focus-visible:ring-0">
-              <CalorieTracker />
+            <TabsContent value="mental" className="focus-visible:outline-none focus-visible:ring-0">
+              <MentalHealthScreener />
+            </TabsContent>
+            
+            <TabsContent value="firstaid" className="focus-visible:outline-none focus-visible:ring-0">
+              <FirstAidHelper />
             </TabsContent>
           </Tabs>
         </div>
