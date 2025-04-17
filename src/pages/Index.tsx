@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "@/components/layout/Navbar";
@@ -26,6 +27,78 @@ const Index = () => {
       
       <main className="flex-grow">
         <Hero />
+        
+        {/* Health Tools Section - Moved to top */}
+        <section className="py-16 bg-gradient-to-b from-white to-blue-50">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold mb-4">Interactive Health Tools</h2>
+              <p className="text-gray-600 max-w-2xl mx-auto">
+                Access our collection of interactive tools designed to help you track, monitor, and improve your health.
+              </p>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+              <InfoCard 
+                title="BMI Calculator"
+                description="Calculate your Body Mass Index to determine if your weight is healthy for your height and get personalized recommendations."
+                icon={<Calculator size={24} className="text-blue-500" />}
+                link="/health-tools"
+                className="hover:border-blue-200"
+              />
+              
+              <InfoCard 
+                title="Calorie Needs Calculator"
+                description="Estimate your daily calorie requirements based on your age, gender, weight, and activity level with customized diet suggestions."
+                icon={<Flame size={24} className="text-orange-500" />}
+                link="/health-tools"
+                className="hover:border-orange-200"
+              />
+              
+              <InfoCard 
+                title="Symptom Checker"
+                description="Check your symptoms to get a preliminary understanding of possible conditions and when to seek medical attention."
+                icon={<Stethoscope size={24} className="text-green-500" />}
+                link="/symptom-checker"
+                className="hover:border-green-200"
+              />
+              
+              <InfoCard 
+                title="Period Tracker"
+                description="Track your menstrual cycle, predict upcoming periods, and monitor your fertility window with our easy-to-use period tracker."
+                icon={<Heart size={24} className="text-pink-500" />}
+                link="/health-tools?tab=period"
+                className="hover:border-pink-200"
+              />
+              
+              <InfoCard 
+                title="Mental Health Screener"
+                description="Take a confidential mental health assessment to check your emotional well-being and get personalized recommendations."
+                icon={<Brain size={24} className="text-purple-500" />}
+                link="/health-tools?tab=mental"
+                className="hover:border-purple-200"
+              />
+              
+              <InfoCard 
+                title="First Aid Helper"
+                description="Get instant access to step-by-step first aid instructions for common emergencies and medical situations."
+                icon={<Bandage size={24} className="text-red-500" />}
+                link="/health-tools?tab=firstaid"
+                className="hover:border-red-200"
+              />
+            </div>
+
+            <div className="text-center mt-8">
+              <Button
+                onClick={() => navigate("/health-tools")}
+                className="bg-medico-600 hover:bg-medico-700"
+              >
+                Explore All Health Tools
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+        </section>
         
         {/* Medical Illustration Section - Using Spline Animation */}
         <section className="py-12 relative overflow-hidden">
@@ -200,54 +273,6 @@ const Index = () => {
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </div>
-            </div>
-          </div>
-        </section>
-        
-        {/* Health Tools Section */}
-        <section className="py-16 bg-gradient-to-b from-white to-blue-50">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold mb-4">Interactive Health Tools</h2>
-              <p className="text-gray-600 max-w-2xl mx-auto">
-                Access our collection of interactive tools designed to help you track, monitor, and improve your health.
-              </p>
-            </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-              <InfoCard 
-                title="Period Tracker"
-                description="Track your menstrual cycle, predict upcoming periods, and monitor your fertility window with our easy-to-use period tracker."
-                icon={<Heart size={24} className="text-pink-500" />}
-                link="/health-tools"
-                className="hover:border-pink-200"
-              />
-              
-              <InfoCard 
-                title="Mental Health Screener"
-                description="Take a confidential mental health assessment to check your emotional well-being and get personalized recommendations."
-                icon={<Brain size={24} className="text-purple-500" />}
-                link="/health-tools"
-                className="hover:border-purple-200"
-              />
-              
-              <InfoCard 
-                title="First Aid Helper"
-                description="Get instant access to step-by-step first aid instructions for common emergencies and medical situations."
-                icon={<Bandage size={24} className="text-red-500" />}
-                link="/health-tools"
-                className="hover:border-red-200"
-              />
-            </div>
-
-            <div className="text-center mt-8">
-              <Button
-                onClick={() => navigate("/health-tools")}
-                className="bg-medico-600 hover:bg-medico-700"
-              >
-                Explore All Health Tools
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
             </div>
           </div>
         </section>
