@@ -1,8 +1,10 @@
-import { useRef, useEffect, useState } from 'react';
+
+import React, { useRef, useEffect, useState } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { useGLTF, OrbitControls, PresentationControls } from '@react-three/drei';
+import { PresentationControls } from '@react-three/drei';
 
+// Properly typed ref for Doctor3DHead
 const Doctor3DHead = () => {
   const meshRef = useRef<THREE.Group>(null!);
   const { viewport, mouse } = useThree();
@@ -29,16 +31,19 @@ const Doctor3DHead = () => {
   
   return (
     <group ref={meshRef} dispose={null}>
+      {/* Head */}
       <mesh position={[0, 0, 0]} castShadow>
         <sphereGeometry args={[0.5, 32, 32]} />
         <meshStandardMaterial color="#FFD8B9" />
       </mesh>
       
+      {/* Hair */}
       <mesh position={[0, 0.2, 0]} castShadow>
         <sphereGeometry args={[0.52, 32, 32, 0, Math.PI * 2, 0, Math.PI * 0.5]} />
         <meshStandardMaterial color="#4B4B4B" />
       </mesh>
       
+      {/* Eyes - White part */}
       <mesh position={[-0.15, 0.05, 0.4]} castShadow>
         <sphereGeometry args={[0.08, 16, 16]} />
         <meshStandardMaterial color="#FFFFFF" />
@@ -48,6 +53,7 @@ const Doctor3DHead = () => {
         <meshStandardMaterial color="#FFFFFF" />
       </mesh>
       
+      {/* Pupils */}
       <mesh position={[-0.15, 0.05, 0.46]} castShadow>
         <sphereGeometry args={[0.04, 16, 16]} />
         <meshStandardMaterial color="#333333" />
@@ -57,16 +63,19 @@ const Doctor3DHead = () => {
         <meshStandardMaterial color="#333333" />
       </mesh>
       
+      {/* Nose */}
       <mesh position={[0, -0.05, 0.45]} castShadow>
         <sphereGeometry args={[0.06, 16, 16]} />
         <meshStandardMaterial color="#FFCFB6" />
       </mesh>
       
+      {/* Smile */}
       <mesh position={[0, -0.15, 0.4]} rotation={[Math.PI * 0.1, 0, 0]} castShadow>
         <torusGeometry args={[0.2, 0.02, 16, 32, Math.PI]} />
         <meshStandardMaterial color="#333333" />
       </mesh>
       
+      {/* Stethoscope */}
       <mesh position={[0, 0.3, 0]} castShadow>
         <torusGeometry args={[0.3, 0.03, 16, 32, Math.PI]} />
         <meshStandardMaterial color="#0EA5E9" metalness={0.5} roughness={0.5} />

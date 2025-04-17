@@ -1,7 +1,7 @@
-import { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { useGLTF, OrbitControls, PresentationControls, Float, Environment } from '@react-three/drei';
+import { PresentationControls, Float, Environment } from '@react-three/drei';
 
 // 3D animated doctor model 
 const DoctorModel = () => {
