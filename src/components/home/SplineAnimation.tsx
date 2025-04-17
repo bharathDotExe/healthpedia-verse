@@ -1,6 +1,18 @@
 
 import React, { useEffect, useRef } from 'react';
 
+// Add TypeScript declaration for custom element
+declare global {
+  namespace JSX {
+    interface IntrinsicElements {
+      'spline-viewer': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement> & {
+        url: string;
+        style?: React.CSSProperties;
+      }, HTMLElement>;
+    }
+  }
+}
+
 const SplineAnimation = () => {
   const containerRef = useRef<HTMLDivElement>(null);
 

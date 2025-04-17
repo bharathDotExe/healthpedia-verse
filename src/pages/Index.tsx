@@ -5,7 +5,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Hero from "@/components/home/Hero";
 import Categories from "@/components/home/Categories";
-import AnimatedDoctor from "@/components/home/AnimatedDoctor";
+import SplineAnimation from "@/components/home/SplineAnimation";
 import MedicalChatbot from "@/components/chatbot/MedicalChatbot";
 import { Activity, Heart, Pill, Stethoscope, CheckCircle, ArrowRight, MessageSquare, Calculator, Newspaper, Lightbulb, Flame, Salad } from "lucide-react";
 import InfoCard from "@/components/ui/InfoCard";
