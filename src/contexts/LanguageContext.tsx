@@ -1,6 +1,7 @@
 
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useState, useEffect } from 'react';
 import { Language, translations } from '@/utils/languageUtils';
+import { useToast } from "@/hooks/use-toast";
 
 interface LanguageContextType {
   currentLanguage: Language;
@@ -10,16 +11,51 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
+// Store the last selected language in localStorage
+const LANGUAGE_STORAGE_KEY = 'medico-language-preference';
+
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [currentLanguage, setCurrentLanguage] = useState<Language>("english");
+  const { toast } = useToast();
+  
+  // Try to get the language from localStorage or default to English
+  const getInitialLanguage = (): Language => {
+    if (typeof window === 'undefined') return "english";
+    
+    const savedLanguage = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    return (savedLanguage as Language) || "english";
+  };
+  
+  const [currentLanguage, setCurrentLanguage] = useState<Language>(getInitialLanguage);
 
   const setLanguage = (lang: Language) => {
     setCurrentLanguage(lang);
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
+    
+    // Show a toast notification when language changes
+    if (translations[lang]?.languageChanged) {
+      toast({
+        title: translations[lang].languageChanged,
+        duration: 3000,
+      });
+    }
   };
 
+  // Translate function that gets text from translations object
   const t = (key: string): string => {
     return translations[currentLanguage]?.[key] || translations.english[key] || key;
   };
+
+  // Set the language on the HTML tag for accessibility
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = currentLanguage === 'english' ? 'en' : 
+                                     currentLanguage === 'hindi' ? 'hi' :
+                                     currentLanguage === 'kannada' ? 'kn' :
+                                     currentLanguage === 'tamil' ? 'ta' :
+                                     currentLanguage === 'telugu' ? 'te' :
+                                     currentLanguage === 'malayalam' ? 'ml' : 'en';
+    }
+  }, [currentLanguage]);
 
   return (
     <LanguageContext.Provider value={{ currentLanguage, setLanguage, t }}>
