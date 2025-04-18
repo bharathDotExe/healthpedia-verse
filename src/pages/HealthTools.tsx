@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import Navbar from "@/components/layout/Navbar";
@@ -11,6 +10,8 @@ import FirstAidHelper from "@/components/health-tools/FirstAidHelper";
 import BMICalculator from "@/components/calculators/BMICalculator";
 import CalorieCalculator from "@/components/calculators/CalorieCalculator";
 import { useQueryParams } from "@/hooks/use-query-params";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
 
 const HealthTools = () => {
   const navigate = useNavigate();
@@ -34,6 +35,54 @@ const HealthTools = () => {
     navigate(`/health-tools?tab=${value}`, { replace: true });
   };
 
+  const tools = [
+    {
+      id: "bmi",
+      label: "BMI Calculator",
+      icon: <Calculator className="h-5 w-5" />,
+      description: "Calculate your Body Mass Index and get personalized health recommendations",
+      color: "bg-blue-50 text-blue-700",
+      hoverColor: "hover:bg-blue-100",
+      iconBg: "bg-blue-100"
+    },
+    {
+      id: "calories",
+      label: "Calorie Calculator",
+      icon: <Flame className="h-5 w-5" />,
+      description: "Find out your daily calorie needs based on your lifestyle",
+      color: "bg-orange-50 text-orange-700",
+      hoverColor: "hover:bg-orange-100",
+      iconBg: "bg-orange-100"
+    },
+    {
+      id: "period",
+      label: "Period Tracker",
+      icon: <Heart className="h-5 w-5" />,
+      description: "Track your menstrual cycle and get predictions for future dates",
+      color: "bg-pink-50 text-pink-700",
+      hoverColor: "hover:bg-pink-100",
+      iconBg: "bg-pink-100"
+    },
+    {
+      id: "mental",
+      label: "Mental Health",
+      icon: <Brain className="h-5 w-5" />,
+      description: "Take a quick mental health assessment and get personalized guidance",
+      color: "bg-purple-50 text-purple-700",
+      hoverColor: "hover:bg-purple-100",
+      iconBg: "bg-purple-100"
+    },
+    {
+      id: "firstaid",
+      label: "First Aid Helper",
+      icon: <Bandage className="h-5 w-5" />,
+      description: "Get instant first aid instructions for various emergencies",
+      color: "bg-red-50 text-red-700",
+      hoverColor: "hover:bg-red-100",
+      iconBg: "bg-red-100"
+    }
+  ];
+
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
@@ -48,74 +97,57 @@ const HealthTools = () => {
               Use our interactive tools to track health metrics, assess your well-being, and access first aid information.
             </p>
           </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            {tools.map((tool) => (
+              <motion.div
+                key={tool.id}
+                className={`rounded-xl p-6 ${tool.color} transition-all duration-300 cursor-pointer ${tool.hoverColor} transform perspective-1000`}
+                whileHover={{ 
+                  scale: 1.02,
+                  rotateX: 5,
+                  rotateY: 5,
+                  transition: { duration: 0.2 }
+                }}
+                onClick={() => handleTabChange(tool.id)}
+              >
+                <div className={`${tool.iconBg} w-12 h-12 rounded-lg flex items-center justify-center mb-4`}>
+                  {tool.icon}
+                </div>
+                <h3 className="text-lg font-semibold mb-2">{tool.label}</h3>
+                <p className="text-sm mb-4 opacity-90">{tool.description}</p>
+                <Button 
+                  variant="secondary" 
+                  className={`w-full justify-center ${tool.color} border-none`}
+                  onClick={() => handleTabChange(tool.id)}
+                >
+                  Open
+                </Button>
+              </motion.div>
+            ))}
+          </div>
           
-          {/* 3D-like decorative elements */}
-          <div className="absolute top-40 right-10 w-64 h-64 bg-blue-200 rounded-full filter blur-3xl opacity-10 animate-pulse" style={{ animationDuration: '15s' }}></div>
-          <div className="absolute top-80 left-10 w-80 h-80 bg-purple-200 rounded-full filter blur-3xl opacity-10 animate-pulse" style={{ animationDuration: '20s' }}></div>
-          
-          <Tabs value={activeTab} onValueChange={handleTabChange} className="w-full max-w-4xl mx-auto relative z-10">
-            <div className="w-full overflow-auto scrollbar-hide mb-8">
-              <TabsList className="w-full max-w-full grid grid-cols-5 h-auto p-1">
-                <TabsTrigger 
-                  value="bmi" 
-                  className="py-3 flex flex-col items-center gap-2 data-[state=active]:bg-blue-50 data-[state=active]:text-blue-700"
-                >
-                  <Calculator className="h-5 w-5" />
-                  <span className="text-xs md:text-sm">BMI</span>
-                </TabsTrigger>
-                <TabsTrigger 
-                  value="calories" 
-                  className="py-3 flex flex-col items-center gap-2 data-[state=active]:bg-orange-50 data-[state=active]:text-orange-700"
-                >
-                  <Flame className="h-5 w-5" />
-                  <span className="text-xs md:text-sm">Calories</span>
-                </TabsTrigger>
-                <TabsTrigger 
-                  value="period" 
-                  className="py-3 flex flex-col items-center gap-2 data-[state=active]:bg-pink-50 data-[state=active]:text-pink-700"
-                >
-                  <Heart className="h-5 w-5" />
-                  <span className="text-xs md:text-sm">Period</span>
-                </TabsTrigger>
-                <TabsTrigger 
-                  value="mental" 
-                  className="py-3 flex flex-col items-center gap-2 data-[state=active]:bg-purple-50 data-[state=active]:text-purple-700"
-                >
-                  <Brain className="h-5 w-5" />
-                  <span className="text-xs md:text-sm">Mental</span>
-                </TabsTrigger>
-                <TabsTrigger 
-                  value="firstaid" 
-                  className="py-3 flex flex-col items-center gap-2 data-[state=active]:bg-red-50 data-[state=active]:text-red-700"
-                >
-                  <Bandage className="h-5 w-5" />
-                  <span className="text-xs md:text-sm">First Aid</span>
-                </TabsTrigger>
-              </TabsList>
-            </div>
+          <div className="bg-white rounded-xl shadow-lg p-4 md:p-6 transition-all duration-300">
+            <TabsContent value="bmi" className="mt-2">
+              <BMICalculator />
+            </TabsContent>
             
-            <div className="bg-white rounded-xl shadow-lg p-4 md:p-6 transition-all duration-300 animate-fade-in">
-              <TabsContent value="bmi" className="focus-visible:outline-none focus-visible:ring-0 mt-2">
-                <BMICalculator />
-              </TabsContent>
-              
-              <TabsContent value="calories" className="focus-visible:outline-none focus-visible:ring-0 mt-2">
-                <CalorieCalculator />
-              </TabsContent>
-              
-              <TabsContent value="period" className="focus-visible:outline-none focus-visible:ring-0 mt-2">
-                <PeriodTracker />
-              </TabsContent>
-              
-              <TabsContent value="mental" className="focus-visible:outline-none focus-visible:ring-0 mt-2">
-                <MentalHealthScreener />
-              </TabsContent>
-              
-              <TabsContent value="firstaid" className="focus-visible:outline-none focus-visible:ring-0 mt-2">
-                <FirstAidHelper />
-              </TabsContent>
-            </div>
-          </Tabs>
+            <TabsContent value="calories" className="mt-2">
+              <CalorieCalculator />
+            </TabsContent>
+            
+            <TabsContent value="period" className="mt-2">
+              <PeriodTracker />
+            </TabsContent>
+            
+            <TabsContent value="mental" className="mt-2">
+              <MentalHealthScreener />
+            </TabsContent>
+            
+            <TabsContent value="firstaid" className="mt-2">
+              <FirstAidHelper />
+            </TabsContent>
+          </div>
         </div>
       </main>
       
