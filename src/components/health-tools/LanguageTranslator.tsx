@@ -1,11 +1,10 @@
-
 import React, { useState } from 'react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { Globe, Language, Translate, ArrowRightLeft, Copy } from "lucide-react";
+import { Globe, Languages, ArrowRightLeft, Copy } from "lucide-react";
 
 const LanguageTranslator = () => {
   const [selectedLanguage, setSelectedLanguage] = useState("english");
@@ -185,7 +184,7 @@ const LanguageTranslator = () => {
         <div className="rounded-lg border divide-y">
           <div className="p-4 bg-purple-50">
             <h3 className="font-medium text-purple-800 flex items-center gap-2 mb-2">
-              <Translate className="h-4 w-4" />
+              <Languages className="h-4 w-4" />
               Common Medical Phrases
             </h3>
             <p className="text-sm text-purple-600">Essential phrases to communicate with healthcare providers</p>
@@ -217,7 +216,7 @@ const LanguageTranslator = () => {
         <div className="rounded-lg border divide-y">
           <div className="p-4 bg-blue-50">
             <h3 className="font-medium text-blue-800 flex items-center gap-2 mb-2">
-              <Language className="h-4 w-4" />
+              <Languages className="h-4 w-4" />
               Important Medical Terms
             </h3>
             <p className="text-sm text-blue-600">Common medical terminology translations</p>
