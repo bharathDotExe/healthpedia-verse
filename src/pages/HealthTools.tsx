@@ -4,12 +4,16 @@ import { useNavigate, useLocation } from "react-router-dom";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Calculator, Flame, Heart, Brain, Bandage, Stethoscope } from "lucide-react";
+import { Calculator, Flame, Heart, Brain, Bandage, Stethoscope, Activity, Baby, Utensils, Globe } from "lucide-react";
 import PeriodTracker from "@/components/health-tools/PeriodTracker";
 import MentalHealthScreener from "@/components/health-tools/MentalHealthScreener";
 import FirstAidHelper from "@/components/health-tools/FirstAidHelper";
 import BMICalculator from "@/components/calculators/BMICalculator";
 import CalorieCalculator from "@/components/calculators/CalorieCalculator";
+import HeartRateTracker from "@/components/health-tools/HeartRateTracker";
+import PregnancyTracker from "@/components/health-tools/PregnancyTracker";
+import DietRecommendation from "@/components/health-tools/DietRecommendation";
+import LanguageTranslator from "@/components/health-tools/LanguageTranslator";
 import { useQueryParams } from "@/hooks/use-query-params";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -25,7 +29,7 @@ const HealthTools = () => {
     
     // Set active tab based on URL parameters
     const tabFromUrl = query.get("tab");
-    if (tabFromUrl && ["bmi", "calories", "period", "mental", "firstaid"].includes(tabFromUrl)) {
+    if (tabFromUrl && ["bmi", "calories", "period", "mental", "firstaid", "heartrate", "pregnancy", "diet", "language"].includes(tabFromUrl)) {
       setActiveTab(tabFromUrl);
     }
   }, [location.search]);
@@ -56,6 +60,15 @@ const HealthTools = () => {
       iconBg: "bg-orange-100"
     },
     {
+      id: "heartrate",
+      label: "Heart Rate Tracker",
+      icon: <Activity className="h-5 w-5" />,
+      description: "Track your heart rate measurements over time",
+      color: "bg-red-50 text-red-700",
+      hoverColor: "hover:bg-red-100",
+      iconBg: "bg-red-100"
+    },
+    {
       id: "period",
       label: "Period Tracker",
       icon: <Heart className="h-5 w-5" />,
@@ -65,22 +78,49 @@ const HealthTools = () => {
       iconBg: "bg-pink-100"
     },
     {
+      id: "pregnancy",
+      label: "Pregnancy Tracker",
+      icon: <Baby className="h-5 w-5" />,
+      description: "Calculate your due date and track your pregnancy journey",
+      color: "bg-purple-50 text-purple-700",
+      hoverColor: "hover:bg-purple-100",
+      iconBg: "bg-purple-100"
+    },
+    {
       id: "mental",
       label: "Mental Health",
       icon: <Brain className="h-5 w-5" />,
       description: "Take a quick mental health assessment and get personalized guidance",
-      color: "bg-purple-50 text-purple-700",
-      hoverColor: "hover:bg-purple-100",
-      iconBg: "bg-purple-100"
+      color: "bg-indigo-50 text-indigo-700",
+      hoverColor: "hover:bg-indigo-100",
+      iconBg: "bg-indigo-100"
+    },
+    {
+      id: "diet",
+      label: "Diet Recommendations",
+      icon: <Utensils className="h-5 w-5" />,
+      description: "Get personalized diet suggestions based on your health goals",
+      color: "bg-green-50 text-green-700",
+      hoverColor: "hover:bg-green-100",
+      iconBg: "bg-green-100"
     },
     {
       id: "firstaid",
       label: "First Aid Helper",
       icon: <Bandage className="h-5 w-5" />,
       description: "Get instant first aid instructions for various emergencies",
-      color: "bg-red-50 text-red-700",
-      hoverColor: "hover:bg-red-100",
-      iconBg: "bg-red-100"
+      color: "bg-rose-50 text-rose-700",
+      hoverColor: "hover:bg-rose-100",
+      iconBg: "bg-rose-100"
+    },
+    {
+      id: "language",
+      label: "Language Translator",
+      icon: <Globe className="h-5 w-5" />,
+      description: "Translate medical terms and phrases to different languages",
+      color: "bg-violet-50 text-violet-700",
+      hoverColor: "hover:bg-violet-100",
+      iconBg: "bg-violet-100"
     }
   ];
 
@@ -99,7 +139,7 @@ const HealthTools = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
             {tools.map((tool) => (
               <motion.div
                 key={tool.id}
@@ -130,6 +170,14 @@ const HealthTools = () => {
           
           <div className="bg-white rounded-xl shadow-lg p-4 md:p-6 transition-all duration-300">
             <Tabs value={activeTab} onValueChange={handleTabChange}>
+              <TabsList className="hidden">
+                {tools.map(tool => (
+                  <TabsTrigger key={tool.id} value={tool.id}>
+                    {tool.label}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+              
               <TabsContent value="bmi" className="mt-2">
                 <BMICalculator />
               </TabsContent>
@@ -148,6 +196,22 @@ const HealthTools = () => {
               
               <TabsContent value="firstaid" className="mt-2">
                 <FirstAidHelper />
+              </TabsContent>
+              
+              <TabsContent value="heartrate" className="mt-2">
+                <HeartRateTracker />
+              </TabsContent>
+              
+              <TabsContent value="pregnancy" className="mt-2">
+                <PregnancyTracker />
+              </TabsContent>
+              
+              <TabsContent value="diet" className="mt-2">
+                <DietRecommendation />
+              </TabsContent>
+              
+              <TabsContent value="language" className="mt-2">
+                <LanguageTranslator />
               </TabsContent>
             </Tabs>
           </div>
