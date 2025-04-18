@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "@/components/layout/Navbar";
@@ -9,10 +8,12 @@ import SplineAnimation from "@/components/home/SplineAnimation";
 import MedicalChatbot from "@/components/chatbot/MedicalChatbot";
 import { Activity, Heart, Pill, Stethoscope, CheckCircle, ArrowRight, MessageSquare, Calculator, Newspaper, Lightbulb, Flame, Salad, Brain, Bandage } from "lucide-react";
 import InfoCard from "@/components/ui/InfoCard";
+import CategoryCard from "@/components/ui/CategoryCard";
 import { Button } from "@/components/ui/button";
 import BMICalculator from "@/components/calculators/BMICalculator";
 import HealthNews from "@/components/news/HealthNews";
 import HealthTips from "@/components/tips/HealthTips";
+import { motion } from "framer-motion";
 
 const Index = () => {
   const navigate = useNavigate();
@@ -21,6 +22,76 @@ const Index = () => {
     window.scrollTo(0, 0);
   }, []);
 
+  // Health tools data with colors for each tool
+  const healthTools = [
+    {
+      id: "bmi",
+      title: "BMI Calculator",
+      description: "Calculate your Body Mass Index to determine if your weight is healthy for your height.",
+      icon: <Calculator size={28} />,
+      color: "bg-blue-50",
+      textColor: "text-blue-700",
+      iconBg: "bg-blue-100",
+      borderHover: "hover:border-blue-200",
+      link: "/health-tools?tab=bmi"
+    },
+    {
+      id: "calories",
+      title: "Calorie Calculator",
+      description: "Estimate your daily calorie requirements based on your age, gender, and activity level.",
+      icon: <Flame size={28} />,
+      color: "bg-orange-50",
+      textColor: "text-orange-700",
+      iconBg: "bg-orange-100",
+      borderHover: "hover:border-orange-200",
+      link: "/health-tools?tab=calories"
+    },
+    {
+      id: "period",
+      title: "Period Tracker",
+      description: "Track your menstrual cycle, predict upcoming periods, and monitor your fertility window.",
+      icon: <Heart size={28} />,
+      color: "bg-pink-50",
+      textColor: "text-pink-700",
+      iconBg: "bg-pink-100",
+      borderHover: "hover:border-pink-200",
+      link: "/health-tools?tab=period"
+    },
+    {
+      id: "mental",
+      title: "Mental Health Screener",
+      description: "Take a confidential mental health assessment and get personalized recommendations.",
+      icon: <Brain size={28} />,
+      color: "bg-purple-50",
+      textColor: "text-purple-700",
+      iconBg: "bg-purple-100",
+      borderHover: "hover:border-purple-200",
+      link: "/health-tools?tab=mental"
+    },
+    {
+      id: "firstaid",
+      title: "First Aid Helper",
+      description: "Get instant access to step-by-step first aid instructions for common emergencies.",
+      icon: <Bandage size={28} />,
+      color: "bg-red-50",
+      textColor: "text-red-700",
+      iconBg: "bg-red-100",
+      borderHover: "hover:border-red-200",
+      link: "/health-tools?tab=firstaid"
+    },
+    {
+      id: "symptom",
+      title: "Symptom Checker",
+      description: "Check your symptoms to get a preliminary understanding of possible conditions.",
+      icon: <Stethoscope size={28} />,
+      color: "bg-green-50",
+      textColor: "text-green-700",
+      iconBg: "bg-green-100",
+      borderHover: "hover:border-green-200",
+      link: "/symptom-checker"
+    }
+  ];
+
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
@@ -28,7 +99,7 @@ const Index = () => {
       <main className="flex-grow">
         <Hero />
         
-        {/* Health Tools Section - Moved to top */}
+        {/* Health Tools Section - Updated with 3D animations and 4-column grid */}
         <section className="py-16 bg-gradient-to-b from-white to-blue-50">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
@@ -38,54 +109,35 @@ const Index = () => {
               </p>
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-              <InfoCard 
-                title="BMI Calculator"
-                description="Calculate your Body Mass Index to determine if your weight is healthy for your height and get personalized recommendations."
-                icon={<Calculator size={24} className="text-blue-500" />}
-                link="/health-tools"
-                className="hover:border-blue-200"
-              />
-              
-              <InfoCard 
-                title="Calorie Needs Calculator"
-                description="Estimate your daily calorie requirements based on your age, gender, weight, and activity level with customized diet suggestions."
-                icon={<Flame size={24} className="text-orange-500" />}
-                link="/health-tools"
-                className="hover:border-orange-200"
-              />
-              
-              <InfoCard 
-                title="Symptom Checker"
-                description="Check your symptoms to get a preliminary understanding of possible conditions and when to seek medical attention."
-                icon={<Stethoscope size={24} className="text-green-500" />}
-                link="/symptom-checker"
-                className="hover:border-green-200"
-              />
-              
-              <InfoCard 
-                title="Period Tracker"
-                description="Track your menstrual cycle, predict upcoming periods, and monitor your fertility window with our easy-to-use period tracker."
-                icon={<Heart size={24} className="text-pink-500" />}
-                link="/health-tools?tab=period"
-                className="hover:border-pink-200"
-              />
-              
-              <InfoCard 
-                title="Mental Health Screener"
-                description="Take a confidential mental health assessment to check your emotional well-being and get personalized recommendations."
-                icon={<Brain size={24} className="text-purple-500" />}
-                link="/health-tools?tab=mental"
-                className="hover:border-purple-200"
-              />
-              
-              <InfoCard 
-                title="First Aid Helper"
-                description="Get instant access to step-by-step first aid instructions for common emergencies and medical situations."
-                icon={<Bandage size={24} className="text-red-500" />}
-                link="/health-tools?tab=firstaid"
-                className="hover:border-red-200"
-              />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
+              {healthTools.map((tool) => (
+                <motion.div
+                  key={tool.id}
+                  className={`${tool.color} ${tool.textColor} rounded-xl overflow-hidden shadow-md h-full transition-all duration-300 perspective-1000`}
+                  whileHover={{ 
+                    scale: 1.03,
+                    rotateX: 5,
+                    rotateY: 5,
+                    transition: { duration: 0.2 }
+                  }}
+                >
+                  <div className="p-6 flex flex-col h-full">
+                    <div className={`${tool.iconBg} w-14 h-14 rounded-full flex items-center justify-center mb-4`}>
+                      {tool.icon}
+                    </div>
+                    <h3 className="text-xl font-semibold mb-2">{tool.title}</h3>
+                    <p className="text-sm mb-5 flex-grow opacity-90">{tool.description}</p>
+                    <Button 
+                      variant="secondary" 
+                      className={`justify-center w-full ${tool.color} border border-current`}
+                      onClick={() => navigate(tool.link)}
+                    >
+                      Open
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </div>
+                </motion.div>
+              ))}
             </div>
 
             <div className="text-center mt-8">
