@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import Navbar from "@/components/layout/Navbar";
@@ -128,25 +129,27 @@ const HealthTools = () => {
           </div>
           
           <div className="bg-white rounded-xl shadow-lg p-4 md:p-6 transition-all duration-300">
-            <TabsContent value="bmi" className="mt-2">
-              <BMICalculator />
-            </TabsContent>
-            
-            <TabsContent value="calories" className="mt-2">
-              <CalorieCalculator />
-            </TabsContent>
-            
-            <TabsContent value="period" className="mt-2">
-              <PeriodTracker />
-            </TabsContent>
-            
-            <TabsContent value="mental" className="mt-2">
-              <MentalHealthScreener />
-            </TabsContent>
-            
-            <TabsContent value="firstaid" className="mt-2">
-              <FirstAidHelper />
-            </TabsContent>
+            <Tabs value={activeTab} onValueChange={handleTabChange}>
+              <TabsContent value="bmi" className="mt-2">
+                <BMICalculator />
+              </TabsContent>
+              
+              <TabsContent value="calories" className="mt-2">
+                <CalorieCalculator />
+              </TabsContent>
+              
+              <TabsContent value="period" className="mt-2">
+                <PeriodTracker />
+              </TabsContent>
+              
+              <TabsContent value="mental" className="mt-2">
+                <MentalHealthScreener />
+              </TabsContent>
+              
+              <TabsContent value="firstaid" className="mt-2">
+                <FirstAidHelper />
+              </TabsContent>
+            </Tabs>
           </div>
         </div>
       </main>
