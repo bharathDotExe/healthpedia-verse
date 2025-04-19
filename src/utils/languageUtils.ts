@@ -24,7 +24,6 @@ export const translations = {
     "viewAll": "View All",
     "medicalInfo": "Medical Information",
     "yourHealth": "Your Health Journey",
-    "healthCompanion": "Health Companion",
     "welcomeMessage": "Your Health Companion",
     "searchPlaceholder": "Search for diseases, medications, or health tools",
     "startNow": "Start Now",
@@ -114,7 +113,6 @@ export const translations = {
     "viewAll": "सभी देखें",
     "medicalInfo": "चिकित्सा जानकारी",
     "yourHealth": "आपकी स्वास्थ्य यात्रा",
-    "healthCompanion": "स्वास्थ्य साथी",
     "welcomeMessage": "आपका स्वास्थ्य साथी",
     "searchPlaceholder": "रोग, दवाएं, या स्वास्थ्य टूल खोजें",
     "startNow": "अभी शुरू करें",
@@ -204,7 +202,6 @@ export const translations = {
     "viewAll": "ಎಲ್ಲವನ್ನೂ ನೋಡಿ",
     "medicalInfo": "ವೈದ್ಯಕೀಯ ಮಾಹಿತಿ",
     "yourHealth": "ನಿಮ್ಮ ಆರೋಗ್ಯ ಪಯಣ",
-    "healthCompanion": "ಆರೋಗ್ಯ ಸಹಾಯಕ",
     "welcomeMessage": "ನಿಮ್ಮ ಆರೋಗ್ಯ ಸಹಾಯಕ",
     "searchPlaceholder": "ರೋಗಗಳು, ಔಷಧಿಗಳು, ಅಥವಾ ಆರೋಗ್ಯ ಸಾಧನಗಳನ್ನು ಹುಡುಕಿ",
     "startNow": "ಈಗ ಪ್ರಾರಂಭಿಸಿ",
@@ -294,7 +291,6 @@ export const translations = {
     "viewAll": "அனைத்தையும் காண்",
     "medicalInfo": "மருத்துவ தகவல்கள்",
     "yourHealth": "உங்கள் ஆரோக்கிய பயணம்",
-    "healthCompanion": "ஆரோக்கிய துணை",
     "welcomeMessage": "உங்கள் ஆரோக்கிய துணை",
     "searchPlaceholder": "நோய்கள், மருந்துகள் அல்லது ஆரோக்கிய கருவிகளைத் தேடுங்கள்",
     "startNow": "இப்போது தொடங்குங்கள்",
@@ -384,7 +380,6 @@ export const translations = {
     "viewAll": "అన్నీ చూడండి",
     "medicalInfo": "వైద్య సమాచారం",
     "yourHealth": "మీ ఆరోగ్య ప్రయాణం",
-    "healthCompanion": "ఆరోగ్య సహచరుడు",
     "welcomeMessage": "మీ ఆరోగ్య సహచరుడు",
     "searchPlaceholder": "వ్యాధులు, మందులు లేదా ఆరోగ్య పరికరాలను శోధించండి",
     "startNow": "ఇప్పుడే ప్రారంభించండి",
@@ -408,7 +403,7 @@ export const translations = {
     
     // Period Tracker translations
     "periodTitle": "పీరియడ్ ట్రాకర్",
-    "periodDescription": "మీ stru తు చక్రం ట్రాక్ చేయండి, రాబోయే కాలాలను అంచనా వేయండి మరియు మీ సంతానోత్పత్తి విండోను పర్యవేక్షించండి.",
+    "periodDescription": "మీ నెలసరి చక్రం ట్రాక్ చేయండి, రాబోయే కాలాలను అంచనా వేయండి మరియు మీ సంతానోత్పత్తి విండోను పర్యవేక్షించండి.",
     
     // Mental Health Screener translations
     "mentalTitle": "మానసిక ఆరోగ్య స్క్రీనర్",
@@ -474,7 +469,6 @@ export const translations = {
     "viewAll": "എല്ലാം കാണുക",
     "medicalInfo": "മെഡിക്കൽ വിവരങ്ങൾ",
     "yourHealth": "നിങ്ങളുടെ ആരോഗ്യ യാത്ര",
-    "healthCompanion": "ആരോഗ്യ സഹചാരി",
     "welcomeMessage": "നിങ്ങളുടെ ആരോഗ്യ സഹചാരി",
     "searchPlaceholder": "രോഗങ്ങൾ, മരുന്നുകൾ അല്ലെങ്കിൽ ആരോഗ്യ ഉപകരണങ്ങൾ തിരയുക",
     "startNow": "ഇപ്പോൾ ആരംഭിക്കുക",
