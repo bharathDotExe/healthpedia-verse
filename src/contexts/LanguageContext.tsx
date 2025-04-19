@@ -21,8 +21,17 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const getInitialLanguage = (): Language => {
     if (typeof window === 'undefined') return "english";
     
+    // Try to detect user's browser language
+    const browserLang = navigator.language.toLowerCase();
+    const detectedLang = 
+      browserLang.startsWith('hi') ? 'hindi' :
+      browserLang.startsWith('kn') ? 'kannada' :
+      browserLang.startsWith('ta') ? 'tamil' :
+      browserLang.startsWith('te') ? 'telugu' :
+      browserLang.startsWith('ml') ? 'malayalam' : 'english';
+    
     const savedLanguage = localStorage.getItem(LANGUAGE_STORAGE_KEY);
-    return (savedLanguage as Language) || "english";
+    return (savedLanguage as Language) || detectedLang;
   };
   
   const [currentLanguage, setCurrentLanguage] = useState<Language>(getInitialLanguage);
@@ -45,7 +54,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     return translations[currentLanguage]?.[key] || translations.english[key] || key;
   };
 
-  // Set the language on the HTML tag for accessibility
+  // Set the language on the HTML tag for accessibility and SEO
   useEffect(() => {
     if (typeof document !== 'undefined') {
       document.documentElement.lang = currentLanguage === 'english' ? 'en' : 
@@ -54,6 +63,9 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
                                      currentLanguage === 'tamil' ? 'ta' :
                                      currentLanguage === 'telugu' ? 'te' :
                                      currentLanguage === 'malayalam' ? 'ml' : 'en';
+      
+      // Add RTL support if needed in the future
+      // document.documentElement.dir = isRTL(currentLanguage) ? 'rtl' : 'ltr';
     }
   }, [currentLanguage]);
 
