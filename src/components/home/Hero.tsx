@@ -19,17 +19,17 @@ const Hero = () => {
     <section className="relative pt-32 pb-20 overflow-hidden">
       {/* Background Elements */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
-        <div className="absolute top-10 right-20 w-64 h-64 rounded-full bg-medico-100 opacity-70 blur-3xl"></div>
-        <div className="absolute bottom-10 left-20 w-72 h-72 rounded-full bg-blue-100 opacity-60 blur-3xl"></div>
-        
-        {/* Medical-themed background image behind the text and search bar */}
-        <div className="absolute inset-0 opacity-10">
+        {/* Updated Background Image with Medical Theme */}
+        <div className="absolute inset-0 opacity-20">
           <img 
-            src="https://images.unsplash.com/photo-1530497610245-94d3c16cda28?q=80&w=2400&auto=format&fit=crop"
-            alt="Medical Background"
-            className="object-cover w-full h-full"
+            src="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?q=80&w=2400&auto=format&fit=crop" 
+            alt="Medical Technology Background"
+            className="object-cover w-full h-full filter brightness-50"
           />
         </div>
+        
+        {/* Gradient Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-medico-900/70 to-medico-700/70"></div>
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
@@ -39,11 +39,11 @@ const Hero = () => {
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
             }`}
           >
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-medico-800 via-medico-600 to-medico-700">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white drop-shadow-lg">
               Your Health Knowledge Companion
             </h1>
-            <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-              Reliable information about diseases, medications, and viruses, all in one place. Clear, accessible, and accurate.
+            <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto drop-shadow-md">
+              Empowering your health journey with expert insights, comprehensive resources, and personalized guidance.
             </p>
             
             <div className="transition-all duration-1000 delay-300 transform">
@@ -51,24 +51,18 @@ const Hero = () => {
             </div>
 
             <div className="mt-10 grid grid-cols-3 gap-6 max-w-lg mx-auto text-center transition-all duration-1000 delay-500 transform">
-              <div className="flex flex-col items-center">
-                <div className="w-12 h-12 rounded-full bg-medico-100 flex items-center justify-center mb-2">
-                  <span className="text-medico-600 font-bold">500+</span>
+              {[
+                { count: "500+", label: "Diseases" },
+                { count: "1000+", label: "Medications" },
+                { count: "100+", label: "Viruses" }
+              ].map(({ count, label }, index) => (
+                <div key={label} className="flex flex-col items-center">
+                  <div className="w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center mb-2">
+                    <span className="text-white font-bold">{count}</span>
+                  </div>
+                  <p className="text-sm text-white/80">{label}</p>
                 </div>
-                <p className="text-sm text-gray-600">Diseases</p>
-              </div>
-              <div className="flex flex-col items-center">
-                <div className="w-12 h-12 rounded-full bg-medico-100 flex items-center justify-center mb-2">
-                  <span className="text-medico-600 font-bold">1000+</span>
-                </div>
-                <p className="text-sm text-gray-600">Medications</p>
-              </div>
-              <div className="flex flex-col items-center">
-                <div className="w-12 h-12 rounded-full bg-medico-100 flex items-center justify-center mb-2">
-                  <span className="text-medico-600 font-bold">100+</span>
-                </div>
-                <p className="text-sm text-gray-600">Viruses</p>
-              </div>
+              ))}
             </div>
           </div>
         </div>
