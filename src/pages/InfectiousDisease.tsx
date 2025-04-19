@@ -6,11 +6,13 @@ import Footer from "@/components/layout/Footer";
 import PageHeader from "@/components/infectious-disease/PageHeader";
 import SearchResults from "@/components/infectious-disease/SearchResults";
 import { infectiousDiseases } from "@/models/infectious-disease";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const InfectiousDisease = () => {
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
   const initialSearch = queryParams.get("search") || "";
+  const { t } = useLanguage();
   
   const [searchQuery, setSearchQuery] = useState(initialSearch);
   const [filteredDiseases, setFilteredDiseases] = useState(infectiousDiseases);

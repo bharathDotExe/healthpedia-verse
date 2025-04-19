@@ -8,6 +8,7 @@ import Footer from "@/components/layout/Footer";
 import DiseaseDetails from "@/components/details/disease/DiseaseDetails";
 import MedicationDetails from "@/components/details/medication/MedicationDetails";
 import VirusDetails from "@/components/details/virus/VirusDetails";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 type ItemType = "disease" | "medication" | "virus";
 
@@ -17,6 +18,7 @@ const Details = () => {
   const [item, setItem] = useState<Disease | Medication | Virus | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const { t } = useLanguage();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -24,7 +26,7 @@ const Details = () => {
     setError(null);
 
     if (!type || !id) {
-      setError("Invalid URL parameters");
+      setError(t("invalidUrlParams"));
       setLoading(false);
       return;
     }
@@ -42,17 +44,17 @@ const Details = () => {
         foundItem = viruses.find(v => v.id === id);
         break;
       default:
-        setError(`Invalid type: ${type}`);
+        setError(`${t("invalidType")}: ${type}`);
     }
 
     if (!foundItem) {
-      setError(`${type} not found: ${id}`);
+      setError(`${type} ${t("notFound")}: ${id}`);
     } else {
       setItem(foundItem);
     }
 
     setLoading(false);
-  }, [type, id]);
+  }, [type, id, t]);
 
   if (loading) {
     return (
@@ -63,7 +65,7 @@ const Details = () => {
             <div className="w-16 h-16 rounded-full bg-medico-100 mx-auto flex items-center justify-center mb-4 animate-pulse-soft">
               <span className="text-medico-500 text-xl">...</span>
             </div>
-            <p className="text-gray-600">Loading information...</p>
+            <p className="text-gray-600">{t("loadingInfo")}</p>
           </div>
         </main>
         <Footer />
@@ -80,13 +82,13 @@ const Details = () => {
             <div className="w-16 h-16 rounded-full bg-red-100 mx-auto flex items-center justify-center mb-4">
               <AlertCircle size={24} className="text-red-500" />
             </div>
-            <h2 className="text-2xl font-bold mb-2">Information Not Found</h2>
-            <p className="text-gray-600 mb-6">{error || "The requested information could not be found."}</p>
+            <h2 className="text-2xl font-bold mb-2">{t("infoNotFound")}</h2>
+            <p className="text-gray-600 mb-6">{error || t("requestedInfoNotFound")}</p>
             <button 
               onClick={() => navigate("/")}
               className="px-6 py-2 bg-medico-500 text-white rounded-full hover:bg-medico-600 transition-colors"
             >
-              Go Back
+              {t("goBack")}
             </button>
           </div>
         </main>

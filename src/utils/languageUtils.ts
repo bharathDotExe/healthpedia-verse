@@ -1,4 +1,3 @@
-
 export type Language = "english" | "hindi" | "kannada" | "tamil" | "telugu" | "malayalam";
 
 export const languages: { [key: string]: string } = {
@@ -94,11 +93,20 @@ export const translations = {
     "browseMedications": "Browse Medications",
     
     // Medical illustration section
-    "healthCompanion": "Your Personal Health Companion",
+    "healthCompanion1": "Your Personal Health Companion",
     "companionDescription": "Access reliable medical information, check your symptoms, and learn about different health conditions all in one place.",
     "expertReviewed": "Expert-reviewed health content",
     "interactiveChecker": "Interactive symptom checker",
-    "medicalDatabase": "Comprehensive medical database"
+    "medicalDatabase": "Comprehensive medical database",
+    
+    // Details page translations
+    "invalidUrlParams": "Invalid URL parameters",
+    "invalidType": "Invalid type",
+    "notFound": "not found",
+    "loadingInfo": "Loading information...",
+    "infoNotFound": "Information Not Found",
+    "requestedInfoNotFound": "The requested information could not be found.",
+    "goBack": "Go Back"
   },
   hindi: {
     "home": "होम",
@@ -183,11 +191,20 @@ export const translations = {
     "browseMedications": "दवाएं ब्राउज़ करें",
     
     // Medical illustration section
-    "healthCompanion": "आपका निजी स्वास्थ्य साथी",
+    "healthCompanion1": "आपका निजी स्वास्थ्य साथी",
     "companionDescription": "विश्वसनीय चिकित्सा जानकारी तक पहुंचें, अपने लक्षणों की जांच करें, और एक ही स्थान पर विभिन्न स्वास्थ्य स्थितियों के बारे में जानें।",
     "expertReviewed": "विशेषज्ञ-समीक्षित स्वास्थ्य सामग्री",
     "interactiveChecker": "इंटरैक्टिव लक्षण परीक्षक",
-    "medicalDatabase": "व्यापक चिकित्सा डेटाबेस"
+    "medicalDatabase": "व्यापक चिकित्सा डेटाबेस",
+    
+    // Details page translations
+    "invalidUrlParams": "अमान्य URL मापदंड",
+    "invalidType": "अमान्य प्रकार",
+    "notFound": "नहीं मिला",
+    "loadingInfo": "जानकारी लोड हो रही है...",
+    "infoNotFound": "जानकारी नहीं मिली",
+    "requestedInfoNotFound": "अनुरोधित जानकारी नहीं मिल सकी।",
+    "goBack": "वापस जाएं"
   },
   kannada: {
     "home": "ಮುಖಪುಟ",
@@ -272,11 +289,20 @@ export const translations = {
     "browseMedications": "ಔಷಧಿಗಳನ್ನು ಬ್ರೌಸ್ ಮಾಡಿ",
     
     // Medical illustration section
-    "healthCompanion": "ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ಆರೋಗ್ಯ ಸಹಾಯಕ",
+    "healthCompanion1": "ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ಆರೋಗ್ಯ ಸಹಾಯಕ",
     "companionDescription": "ವಿಶ್ವಾಸಾರ್ಹ ವೈದ್ಯಕೀಯ ಮಾಹಿತಿಯನ್ನು ಪ್ರವೇಶಿಸಿ, ನಿಮ್ಮ ರೋಗಲಕ್ಷಣಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಒಂದೇ ಸ್ಥಳದಲ್ಲಿ ವಿವಿಧ ಆರೋಗ್ಯ ಪರಿಸ್ಥಿತಿಗಳ ಬಗ್ಗೆ ತಿಳಿಯಿರಿ.",
     "expertReviewed": "ತಜ್ಞ-ಪರಿಶೀಲಿಸಿದ ಆರೋಗ್ಯ ವಿಷಯ",
     "interactiveChecker": "ಸಂವಾದಾತ್ಮಕ ರೋಗಲಕ್ಷಣ ಪರೀಕ್ಷಕ",
-    "medicalDatabase": "ಸಮಗ್ರ ವೈದ್ಯಕೀಯ ಡೇಟಾಬೇಸ್"
+    "medicalDatabase": "ಸಮಗ್ರ ವೈದ್ಯಕೀಯ ಡೇಟಾಬೇಸ್",
+    
+    // Details page translations
+    "invalidUrlParams": "ಅಮಾನ್ಯ URL ಪ್ಯಾರಾಮೀಟರ್‌ಗಳು",
+    "invalidType": "ಅಮಾನ್ಯ ಪ್ರಕಾರ",
+    "notFound": "ಕಂಡುಬಂದಿಲ್ಲ",
+    "loadingInfo": "ಮಾಹಿತಿಯನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...",
+    "infoNotFound": "ಮಾಹಿತಿ ಕಂಡುಬಂದಿಲ್ಲ",
+    "requestedInfoNotFound": "ವಿನಂತಿಸಿದ ಮಾಹಿತಿಯನ್ನು ಹುಡುಕಲಾಗಲಿಲ್ಲ.",
+    "goBack": "ಹಿಂದೆ ಹೋಗಿ"
   },
   tamil: {
     "home": "முகப்பு",
@@ -361,11 +387,20 @@ export const translations = {
     "browseMedications": "மருந்துகளை உலாவுக",
     
     // Medical illustration section
-    "healthCompanion": "உங்கள் தனிப்பட்ட சுகாதார துணை",
+    "healthCompanion1": "உங்கள் தனிப்பட்ட சுகாதார துணை",
     "companionDescription": "நம்பகமான மருத்துவ தகவல்களை அணுகவும், உங்கள் அறிகுறிகளைச் சரிபார்க்கவும், ஒரே இடத்தில் பல்வேறு சுகாதார நிலைமைகள் பற்றி அறியவும்.",
     "expertReviewed": "நிபுணர் மதிப்பாய்வு செய்யப்பட்ட சுகாதார உள்ளடக்கம்",
     "interactiveChecker": "ஊடாடும் அறிகுறி சரிபார்ப்பு",
-    "medicalDatabase": "விரிவான மருத்துவ தரவுத்தளம்"
+    "medicalDatabase": "விரிவான மருத்துவ தரவுத்தளம்",
+    
+    // Details page translations
+    "invalidUrlParams": "தவறான URL அளவுருக்கள்",
+    "invalidType": "தவறான வகை",
+    "notFound": "காணப்படவில்லை",
+    "loadingInfo": "தகவல் ஏற்றப்படுகிறது...",
+    "infoNotFound": "தகவல் கிடைக்கவில்லை",
+    "requestedInfoNotFound": "கோரப்பட்ட தகவல் கிடைக்கவில்லை.",
+    "goBack": "திரும்பிச் செல்லுங்கள்"
   },
   telugu: {
     "home": "హోమ్",
@@ -450,11 +485,20 @@ export const translations = {
     "browseMedications": "మందులను బ్రౌజ్ చేయండి",
     
     // Medical illustration section
-    "healthCompanion": "మీ వ్యక్తిగత ఆరోగ్య సహచరుడు",
+    "healthCompanion1": "మీ వ్యక్తిగత ఆరోగ్య సహచరుడు",
     "companionDescription": "నమ్మకమైన వైద్య సమాచారాన్ని యాక్సెస్ చేయండి, మీ లక్షణాలను తనిఖీ చేయండి మరియు ఒకే చోట వివిధ ఆరోగ్య పరిస్థితుల గురించి తెలుసుకోండి.",
     "expertReviewed": "నిపుణుల సమీక్షించిన ఆరోగ్య కంటెంట్",
     "interactiveChecker": "ఇంటరాక్టివ్ లక్షణం తనిఖీ",
-    "medicalDatabase": "సమగ్ర వైద్య డేటాబేస్"
+    "medicalDatabase": "సమగ్ర వైద్య డేటాబేస్",
+    
+    // Details page translations
+    "invalidUrlParams": "చెల్లని URL పారామీటర్లు",
+    "invalidType": "చెల్లని రకం",
+    "notFound": "కనుగొనబడలేదు",
+    "loadingInfo": "సమాచారం లోడ్ అవుతోంది...",
+    "infoNotFound": "సమాచారం కనుగొనబడలేదు",
+    "requestedInfoNotFound": "అభ్యర్థించిన సమాచారం కనుగొనబడలేదు.",
+    "goBack": "వెనక్కి వెళ్ళండి"
   },
   malayalam: {
     "home": "ഹോം",
@@ -509,40 +553,4 @@ export const translations = {
     // News and Tips translations
     "newsAndTips": "ആരോഗ്യ വാർത്തകളും ടിപ്പുകളും",
     "stayInformed": "ഞങ്ങളുടെ വിദഗ്ദ്ധർ അവലോകനം ചെയ്ത ഉള്ളടക്കം ഉപയോഗിച്ച് പ്രധാന ആരോഗ്യ പ്രശ്നങ്ങളെക്കുറിച്ച് വിവരങ്ങൾ നേടുക.",
-    "latestNews": "ഏറ്റവും പുതിയ ആരോഗ്യ വാർത്തകൾ",
-    "research": "ഗവേഷണം",
-    "sleepStudyTitle": "പുതിയ പഠനം ഉറക്കത്തിന്റെ ഗുണനിലവാരത്തെ ഹൃദയാരോഗ്യവുമായി ബന്ധിപ്പിക്കുന്നു",
-    "sleepStudyDescription": "മോശം ഉറക്കത്തിന്റെ ഗുണനിലവാരം ഹൃദയ സംബന്ധമായ പ്രശ്നങ്ങളുടെ അപകടസാധ്യത ഗണ്യമായി വർദ്ധിപ്പിക്കുമെന്ന് ഗവേഷകർ കണ്ടെത്തി.",
-    "newsDate1": "ഏപ്രിൽ 15, 2025",
-    "viewAllNews": "എല്ലാ വാർത്തകളും കാണുക",
-    "healthTips": "ആരോഗ്യ ടിപ്പുകൾ",
-    "stayHydrated": "ജലാംശം നിലനിർത്തുക",
-    "stayHydratedTip": "ശരിയായ ജലാംശം നിലനിർത്താൻ ദിവസവും കുറഞ്ഞത് 8 ഗ്ലാസ് വെള്ളം കുടിക്കുക.",
-    "viewAllTips": "എല്ലാ ടിപ്പുകളും കാണുക",
-    
-    // Featured section translations
-    "featuredTopics": "പ്രധാന ആരോഗ്യ വിഷയങ്ങൾ",
-    "featuredTopicsDesc": "ഞങ്ങളുടെ വിദഗ്ദ്ധർ അവലോകനം ചെയ്ത ഉള്ളടക്കം ഉപയോഗിച്ച് പ്രധാന ആരോഗ്യ പ്രശ്നങ്ങളെക്കുറിച്ച് വിവരങ്ങൾ നേടുക.",
-    "diabetesTitle": "പ്രമേഹം മനസ്സിലാക്കുക",
-    "diabetesDesc": "വിവിധ തരം പ്രമേഹം, അപകട ഘടകങ്ങൾ, മാനേജ്മെന്റ് തന്ത്രങ്ങൾ എന്നിവയെക്കുറിച്ച് അറിയുക.",
-    "heartTitle": "ഹൃദയാരോഗ്യ അടിസ്ഥാനങ്ങൾ",
-    "heartDesc": "ആരോഗ്യമുള്ള ഹൃദയം നിലനിർത്തുന്നതിനും മുന്നറിയിപ്പ് ലക്ഷണങ്ങൾ തിരിച്ചറിയുന്നതിനും പ്രതിരോധ നടപടികൾക്കുമായുള്ള അവശ്യ വിവരങ്ങൾ കണ്ടെത്തുക.",
-    "medicationsTitle": "പൊതുവായ മരുന്നുകൾ ഗൈഡ്",
-    "medicationsDesc": "പതിവായി നിർദ്ദേശിക്കപ്പെടുന്ന മരുന്നുകൾ, അവയുടെ ഉദ്ദേശ്യങ്ങൾ, പ്രധാനപ്പെട്ട സുരക്ഷാ വിവരങ്ങൾ എന്നിവ പരിചയപ്പെടുക.",
-    "virusTitle": "സീസണൽ വൈറസ് സംരക്ഷണം",
-    "virusDesc": "പ്രതിരോധം, ലക്ഷണങ്ങൾ, ചികിത്സകൾ എന്നിവയെക്കുറിച്ചുള്ള അപ്ഡേറ്റ് ചെയ്ത വിവരങ്ങളോടെ സീസണൽ വൈറസുകളിൽ നിന്ന് സംരക്ഷിക്കപ്പെടുക.",
-    
-    // CTA section translations
-    "ctaTitle": "നിങ്ങളുടെ ആരോഗ്യ അറിവ് യാത്ര ഇവിടെ ആരംഭിക്കുന്നു",
-    "ctaDescription": "നിങ്ങളുടെ ആരോഗ്യത്തെയും ക്ഷേമത്തെയും കുറിച്ച് അറിവുള്ള തീരുമാനങ്ങൾ എടുക്കാൻ ഞങ്ങളുടെ സമഗ്രമായ വിഭവങ്ങൾ പര്യവേക്ഷണം ചെയ്യുക.",
-    "exploreDiseases": "രോഗങ്ങൾ പര്യവേക്ഷണം ചെയ്യുക",
-    "browseMedications": "മരുന്നുകൾ ബ്രൗസ് ചെയ്യുക",
-    
-    // Medical illustration section
-    "healthCompanion": "നിങ്ങളുടെ വ്യക്തിഗത ആരോഗ്യ സഹചാരി",
-    "companionDescription": "വിശ്വസനീയമായ മെഡിക്കൽ വിവരങ്ങൾ ആക്സസ് ചെയ്യുക, നിങ്ങളുടെ ലക്ഷണങ്ങൾ പരിശോധിക്കുക, ഒരേ സ്ഥലത്ത് വിവിധ ആരോഗ്യ അവസ്ഥകളെക്കുറിച്ച് മനസിലാക്കുക.",
-    "expertReviewed": "വിദഗ്ധർ അവലോകനം ചെയ്ത ആരോഗ്യ ഉള്ളടക്കം",
-    "interactiveChecker": "ഇന്ററാക്റ്റീവ് ലക്ഷണ പരിശോധകൻ",
-    "medicalDatabase": "സമഗ്രമായ മെഡിക്കൽ ഡാറ്റാബേസ്"
-  }
-};
+    "latestNews": "ഏറ്റവും പുതിയ
