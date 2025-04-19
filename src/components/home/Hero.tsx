@@ -1,7 +1,7 @@
-
 import { useState, useEffect } from "react";
 import SearchBar from "@/components/ui/SearchBar";
 import { useNavigate } from "react-router-dom";
+import { Stethoscope } from "lucide-react";
 
 const Hero = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -39,9 +39,14 @@ const Hero = () => {
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
             }`}
           >
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white drop-shadow-lg">
-              Your Health Knowledge Companion
-            </h1>
+            <div className="relative inline-block mb-6">
+              <Stethoscope className="absolute -left-12 top-1/2 -translate-y-1/2 w-8 h-8 text-purple-400 animate-bounce" />
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 animate-pulse-soft drop-shadow-lg">
+                Your Health Knowledge Companion
+              </h1>
+              <Stethoscope className="absolute -right-12 top-1/2 -translate-y-1/2 w-8 h-8 text-pink-400 animate-bounce" />
+            </div>
+            
             <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto drop-shadow-md">
               Empowering your health journey with expert insights, comprehensive resources, and personalized guidance.
             </p>
