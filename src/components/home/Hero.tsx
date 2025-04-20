@@ -1,10 +1,15 @@
-import { useState, useEffect } from "react";
+
+import { useState, useEffect, useRef } from "react";
 import SearchBar from "@/components/ui/SearchBar";
 import { useNavigate } from "react-router-dom";
-import { Stethoscope, Hospital, Ambulance } from "lucide-react";
+import { Stethoscope, Hospital, Ambulance, Mic, Volume2 } from "lucide-react";
 
 const Hero = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const [isListening, setIsListening] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [showSiren, setShowSiren] = useState(false);
+  const micRef = useRef<HTMLButtonElement>(null);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -12,7 +17,106 @@ const Hero = () => {
   }, []);
 
   const handleSearch = (query: string) => {
+    // Flash siren when search executed
+    setShowSiren(true);
+    setTimeout(() => setShowSiren(false), 2000);
+    
     navigate(`/diseases?search=${encodeURIComponent(query)}`);
+  };
+
+  const handleVoiceActivation = () => {
+    if (!isListening) {
+      startVoiceRecognition();
+    } else {
+      stopVoiceRecognition();
+    }
+  };
+  
+  const startVoiceRecognition = () => {
+    setIsListening(true);
+    
+    // Check if the browser supports speech recognition
+    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const recognition = new SpeechRecognition();
+      
+      recognition.continuous = false;
+      recognition.interimResults = true;
+      recognition.lang = 'en-US';
+      
+      recognition.onstart = () => {
+        console.log('Voice recognition started');
+      };
+      
+      recognition.onresult = (event) => {
+        const transcript = Array.from(event.results)
+          .map(result => result[0])
+          .map(result => result.transcript)
+          .join('');
+        
+        setSearchQuery(transcript);
+        console.log('Transcript:', transcript);
+        
+        // Process voice commands
+        processVoiceCommand(transcript);
+      };
+      
+      recognition.onerror = (event) => {
+        console.error('Voice recognition error:', event.error);
+        setIsListening(false);
+      };
+      
+      recognition.onend = () => {
+        console.log('Voice recognition ended');
+        setIsListening(false);
+      };
+      
+      recognition.start();
+    } else {
+      console.error('Speech recognition not supported in this browser');
+      setIsListening(false);
+    }
+  };
+  
+  const stopVoiceRecognition = () => {
+    setIsListening(false);
+    // The onend handler will clean up
+  };
+  
+  const processVoiceCommand = (command: string) => {
+    const lowerCommand = command.toLowerCase();
+    
+    // Handle search commands
+    if (lowerCommand.includes('search for')) {
+      const searchTerm = lowerCommand.replace('search for', '').trim();
+      setSearchQuery(searchTerm);
+      handleSearch(searchTerm);
+    } 
+    // Handle "what is" questions
+    else if (lowerCommand.includes('what is') && lowerCommand.includes('used for')) {
+      const medication = lowerCommand.replace('what is', '').replace('used for', '').trim();
+      navigate(`/medications?search=${encodeURIComponent(medication)}`);
+    }
+    // Handle direct navigation commands
+    else if (lowerCommand.includes('open heart rate')) {
+      navigate('/health-tools?tab=heartrate');
+    }
+    else if (lowerCommand.includes('track my period')) {
+      navigate('/health-tools?tab=period');
+    }
+    else if (lowerCommand.includes('start pregnancy')) {
+      navigate('/health-tools?tab=pregnancy');
+    }
+    else if (lowerCommand.includes('translate')) {
+      navigate('/health-tools?tab=translator');
+    }
+    else if (lowerCommand.includes('health news')) {
+      navigate('/health-news');
+    }
+    // Default - just search the term
+    else {
+      handleSearch(command);
+    }
   };
 
   return (
@@ -39,15 +143,28 @@ const Hero = () => {
           >
             <div className="relative inline-block mb-6">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white drop-shadow-lg flex items-center justify-center gap-2">
-                <span className="relative">
-                  <span>Y</span>
-                  <Stethoscope className="absolute -top-6 -left-4 w-8 h-8 text-white/80 animate-stethoscope-move" />
-                </span>
+                {/* Stethoscope "Y" */}
+                <div className="relative w-14 flex items-center justify-center">
+                  <div className="stethoscope-y relative">
+                    <div className="stethoscope-earpiece left-earpiece"></div>
+                    <div className="stethoscope-earpiece right-earpiece"></div>
+                    <div className="stethoscope-tube"></div>
+                    <div className="stethoscope-chest-piece"></div>
+                  </div>
+                </div>
                 <span>our</span>
-                <span className="relative">
-                  <span>H</span>
-                  <Hospital className="absolute -top-6 -left-2 w-8 h-8 text-white/80 animate-bounce" />
-                </span>
+                
+                {/* Hospital "H" */}
+                <div className="relative w-14 flex items-center justify-center">
+                  <div className="hospital-h">
+                    <div className="hospital-roof"></div>
+                    <div className="hospital-body">
+                      <div className="hospital-cross"></div>
+                      <div className="hospital-windows"></div>
+                    </div>
+                    <div className="hospital-helipad"></div>
+                  </div>
+                </div>
                 <span>ealth</span>
                 <span>Knowledge</span>
                 <span>Companion</span>
@@ -59,15 +176,39 @@ const Hero = () => {
             </p>
             
             <div className="transition-all duration-1000 delay-300 transform relative">
-              <div className="relative">
-                <SearchBar onSearch={handleSearch} />
-                <div className="absolute -left-6 bottom-2">
-                  <div className="w-4 h-4 rounded-full border-2 border-medico-500 animate-spin" />
+              <div className="relative ambulance-search-container">
+                {/* Ambulance Siren */}
+                <div className={`ambulance-siren ${showSiren ? 'active' : ''}`}>
+                  <div className="siren-light"></div>
                 </div>
-                <div className="absolute -right-6 bottom-2">
-                  <div className="w-4 h-4 rounded-full border-2 border-medico-500 animate-spin" />
+                
+                <div className="ambulance-body relative">
+                  {/* SearchBar is the main ambulance body */}
+                  <SearchBar 
+                    onSearch={handleSearch} 
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                  />
+                  
+                  {/* Voice command button */}
+                  <button 
+                    ref={micRef}
+                    onClick={handleVoiceActivation}
+                    className={`ambulance-mic-button ${isListening ? 'listening' : ''}`}
+                    aria-label="Voice search"
+                  >
+                    <Mic className="h-5 w-5" />
+                    {isListening && (
+                      <div className="voice-waveform">
+                        <span></span><span></span><span></span><span></span>
+                      </div>
+                    )}
+                  </button>
+                  
+                  {/* Ambulance wheels */}
+                  <div className="ambulance-wheel front-wheel"></div>
+                  <div className="ambulance-wheel rear-wheel"></div>
                 </div>
-                <Ambulance className="absolute left-3 top-1/2 -translate-y-1/2 w-6 h-6 text-medico-500" />
               </div>
             </div>
 
@@ -85,6 +226,21 @@ const Hero = () => {
                 </div>
               ))}
             </div>
+
+            {/* Voice commands help */}
+            {isListening && (
+              <div className="voice-commands-hint mt-4 p-3 bg-white/10 backdrop-blur-sm rounded-lg text-white text-sm">
+                <p className="mb-1 font-semibold flex items-center gap-1">
+                  <Volume2 className="h-4 w-4" /> Try saying:
+                </p>
+                <div className="grid grid-cols-2 gap-2 text-xs">
+                  <div>"Search for dengue symptoms"</div>
+                  <div>"What is paracetamol used for?"</div>
+                  <div>"Open heart rate tracker"</div>
+                  <div>"Track my period"</div>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>

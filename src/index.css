@@ -213,6 +213,285 @@
   }
 }
 
+@keyframes wheel-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes siren-blink {
+  0%, 49% { background-color: #ff0000; }
+  50%, 100% { background-color: #0080ff; }
+}
+
+@keyframes wave {
+  0%, 100% { height: 5px; }
+  50% { height: 20px; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px 2px rgba(255, 0, 0, 0.4); }
+  50% { box-shadow: 0 0 15px 5px rgba(255, 0, 0, 0.7); }
+}
+
+.stethoscope-y {
+  position: relative;
+  height: 60px;
+  width: 40px;
+  display: flex;
+  justify-content: center;
+}
+
+.stethoscope-earpiece {
+  position: absolute;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  background-color: #e0e0e0;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.left-earpiece {
+  left: 5px;
+}
+
+.right-earpiece {
+  right: 5px;
+}
+
+.stethoscope-tube {
+  position: absolute;
+  top: 10px;
+  width: 4px;
+  height: 40px;
+  background-color: #c0c0c0;
+  border-radius: 4px;
+  z-index: 1;
+}
+
+.stethoscope-chest-piece {
+  position: absolute;
+  bottom: 5px;
+  width: 18px;
+  height: 18px;
+  background: linear-gradient(135deg, #c0c0c0, #f0f0f0);
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  z-index: 2;
+}
+
+.hospital-h {
+  position: relative;
+  height: 60px;
+  width: 40px;
+}
+
+.hospital-roof {
+  position: absolute;
+  top: 0;
+  left: 5px;
+  right: 5px;
+  height: 10px;
+  background-color: #e0e0e0;
+  border-radius: 3px 3px 0 0;
+}
+
+.hospital-body {
+  position: absolute;
+  top: 10px;
+  left: 5px;
+  right: 5px;
+  bottom: 10px;
+  background-color: #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+}
+
+.hospital-cross {
+  width: 14px;
+  height: 14px;
+  background-color: #ff4040;
+  position: relative;
+}
+
+.hospital-cross::before,
+.hospital-cross::after {
+  content: '';
+  position: absolute;
+  background-color: #ff4040;
+}
+
+.hospital-cross::before {
+  top: 0;
+  bottom: 0;
+  left: 5px;
+  width: 4px;
+}
+
+.hospital-cross::after {
+  left: 0;
+  right: 0;
+  top: 5px;
+  height: 4px;
+}
+
+.hospital-windows {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 3px;
+  right: 3px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 3px;
+}
+
+.hospital-windows::before,
+.hospital-windows::after {
+  content: '';
+  grid-column: span 1;
+  grid-row: span 1;
+  background-color: rgba(100, 180, 255, 0.4);
+  border-radius: 1px;
+}
+
+.hospital-helipad {
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 16px;
+  background-color: #222;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hospital-helipad::after {
+  content: 'H';
+  color: white;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.ambulance-search-container {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.ambulance-body {
+  position: relative;
+  margin-top: 15px;
+}
+
+.ambulance-siren {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+.siren-light {
+  width: 20px;
+  height: 8px;
+  background-color: #ff0000;
+  border-radius: 4px;
+  margin: 0 auto;
+}
+
+.ambulance-siren.active .siren-light {
+  animation: siren-blink 0.5s infinite, pulse-glow 1s infinite;
+}
+
+.ambulance-wheel {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background-color: #222;
+  border: 3px solid #555;
+  border-radius: 50%;
+  bottom: -8px;
+  z-index: 5;
+  animation: wheel-spin 2s linear infinite paused;
+}
+
+.ambulance-body:focus-within .ambulance-wheel {
+  animation-play-state: running;
+}
+
+.front-wheel {
+  left: 20%;
+}
+
+.rear-wheel {
+  right: 20%;
+}
+
+.ambulance-mic-button {
+  position: absolute;
+  right: 70px;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: #f0f0f0;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s ease;
+}
+
+.ambulance-mic-button:hover {
+  background-color: #e0e0e0;
+}
+
+.ambulance-mic-button.listening {
+  background-color: #ff4040;
+  color: white;
+}
+
+.voice-waveform {
+  position: absolute;
+  bottom: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  height: 20px;
+  width: 30px;
+  gap: 2px;
+}
+
+.voice-waveform span {
+  display: block;
+  width: 3px;
+  height: 5px;
+  background-color: #ff4040;
+  border-radius: 1px;
+}
+
+.voice-waveform span:nth-child(1) { animation: wave 0.5s ease-in-out infinite; }
+.voice-waveform span:nth-child(2) { animation: wave 0.5s ease-in-out infinite 0.1s; }
+.voice-waveform span:nth-child(3) { animation: wave 0.5s ease-in-out infinite 0.2s; }
+.voice-waveform span:nth-child(4) { animation: wave 0.5s ease-in-out infinite 0.3s; }
+
+.voice-commands-hint {
+  animation: fade-in 0.3s ease-out;
+}
+
 .glass-effect {
   @apply backdrop-blur-sm bg-white/70 dark:bg-black/70 border border-white/20 dark:border-black/20 shadow-md;
 }
@@ -273,12 +552,10 @@
   font-family: 'Inter', sans-serif;
 }
 
-/* Smooth scroll behavior */
 html {
   scroll-behavior: smooth;
 }
 
-/* Custom selection color */
 ::selection {
   @apply bg-medico-200 text-medico-950;
 }

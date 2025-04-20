@@ -8,20 +8,37 @@ interface SearchBarProps {
   placeholder?: string;
   onSearch?: (query: string) => void;
   className?: string;
+  value?: string;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
 const SearchBar = ({ 
   placeholder = "Search for diseases, medications, viruses...",
   onSearch,
-  className
+  className,
+  value,
+  onChange
 }: SearchBarProps) => {
   const [query, setQuery] = useState("");
   const [isFocused, setIsFocused] = useState(false);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    if (onSearch && query.trim()) {
-      onSearch(query.trim());
+    if (onSearch) {
+      // Use value prop if provided, otherwise use internal state
+      const searchQuery = value !== undefined ? value : query;
+      if (searchQuery.trim()) {
+        onSearch(searchQuery.trim());
+      }
+    }
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    // Handle both controlled and uncontrolled modes
+    if (onChange) {
+      onChange(e);
+    } else {
+      setQuery(e.target.value);
     }
   };
 
@@ -47,8 +64,8 @@ const SearchBar = ({
         <div className="relative">
           <input
             type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            value={value !== undefined ? value : query}
+            onChange={handleChange}
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
             placeholder={placeholder}
