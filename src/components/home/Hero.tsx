@@ -2,13 +2,12 @@
 import { useState, useEffect, useRef } from "react";
 import SearchBar from "@/components/ui/SearchBar";
 import { useNavigate } from "react-router-dom";
-import { Stethoscope, Hospital, Ambulance, Mic, Volume2 } from "lucide-react";
+import { Mic } from "lucide-react";
 
 const Hero = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [isListening, setIsListening] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [showSiren, setShowSiren] = useState(false);
   const micRef = useRef<HTMLButtonElement>(null);
   const navigate = useNavigate();
 
@@ -17,10 +16,6 @@ const Hero = () => {
   }, []);
 
   const handleSearch = (query: string) => {
-    // Flash siren when search executed
-    setShowSiren(true);
-    setTimeout(() => setShowSiren(false), 2000);
-    
     navigate(`/diseases?search=${encodeURIComponent(query)}`);
   };
 
@@ -35,7 +30,6 @@ const Hero = () => {
   const startVoiceRecognition = () => {
     setIsListening(true);
     
-    // Check if the browser supports speech recognition
     if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       const recognition = new SpeechRecognition();
@@ -57,7 +51,6 @@ const Hero = () => {
         setSearchQuery(transcript);
         console.log('Transcript:', transcript);
         
-        // Process voice commands
         processVoiceCommand(transcript);
       };
       
@@ -80,7 +73,6 @@ const Hero = () => {
   
   const stopVoiceRecognition = () => {
     setIsListening(false);
-    // The onend handler will clean up
   };
   
   const processVoiceCommand = (command: string) => {
@@ -141,78 +133,40 @@ const Hero = () => {
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
             }`}
           >
-            <div className="relative inline-block mb-6">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white drop-shadow-lg flex items-center justify-center gap-2">
-                {/* Stethoscope "Y" */}
-                <div className="relative w-14 flex items-center justify-center">
-                  <div className="stethoscope-y relative">
-                    <div className="stethoscope-earpiece left-earpiece"></div>
-                    <div className="stethoscope-earpiece right-earpiece"></div>
-                    <div className="stethoscope-tube"></div>
-                    <div className="stethoscope-chest-piece"></div>
-                  </div>
-                </div>
-                <span>our</span>
-                
-                {/* Hospital "H" */}
-                <div className="relative w-14 flex items-center justify-center">
-                  <div className="hospital-h">
-                    <div className="hospital-roof"></div>
-                    <div className="hospital-body">
-                      <div className="hospital-cross"></div>
-                      <div className="hospital-windows"></div>
-                    </div>
-                    <div className="hospital-helipad"></div>
-                  </div>
-                </div>
-                <span>ealth</span>
-                <span>Knowledge</span>
-                <span>Companion</span>
-              </h1>
-            </div>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 drop-shadow-lg">
+              Your Health Knowledge Companion
+            </h1>
             
             <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto drop-shadow-md">
               Empowering your health journey with expert insights, comprehensive resources, and personalized guidance.
             </p>
             
-            <div className="transition-all duration-1000 delay-300 transform relative">
-              <div className="relative ambulance-search-container">
-                {/* Ambulance Siren */}
-                <div className={`ambulance-siren ${showSiren ? 'active' : ''}`}>
-                  <div className="siren-light"></div>
-                </div>
-                
-                <div className="ambulance-body relative">
-                  {/* SearchBar is the main ambulance body */}
-                  <SearchBar 
-                    onSearch={handleSearch} 
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                  />
-                  
-                  {/* Voice command button */}
-                  <button 
-                    ref={micRef}
-                    onClick={handleVoiceActivation}
-                    className={`ambulance-mic-button ${isListening ? 'listening' : ''}`}
-                    aria-label="Voice search"
-                  >
-                    <Mic className="h-5 w-5" />
-                    {isListening && (
-                      <div className="voice-waveform">
-                        <span></span><span></span><span></span><span></span>
-                      </div>
-                    )}
-                  </button>
-                  
-                  {/* Ambulance wheels */}
-                  <div className="ambulance-wheel front-wheel"></div>
-                  <div className="ambulance-wheel rear-wheel"></div>
-                </div>
-              </div>
+            <div className="relative mb-8">
+              <SearchBar 
+                onSearch={handleSearch} 
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+              
+              {/* Voice command button */}
+              <button 
+                ref={micRef}
+                onClick={handleVoiceActivation}
+                className={`absolute right-16 top-1/2 -translate-y-1/2 p-2.5 rounded-full transition-all ${
+                  isListening ? 'bg-red-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                }`}
+                aria-label="Voice search"
+              >
+                <Mic className="h-5 w-5" />
+                {isListening && (
+                  <div className="voice-waveform">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                )}
+              </button>
             </div>
 
-            <div className="mt-10 grid grid-cols-3 gap-6 max-w-lg mx-auto text-center transition-all duration-1000 delay-500 transform">
+            <div className="mt-10 grid grid-cols-3 gap-6 max-w-lg mx-auto text-center">
               {[
                 { count: "500+", label: "Diseases" },
                 { count: "1000+", label: "Medications" },
@@ -230,9 +184,7 @@ const Hero = () => {
             {/* Voice commands help */}
             {isListening && (
               <div className="voice-commands-hint mt-4 p-3 bg-white/10 backdrop-blur-sm rounded-lg text-white text-sm">
-                <p className="mb-1 font-semibold flex items-center gap-1">
-                  <Volume2 className="h-4 w-4" /> Try saying:
-                </p>
+                <p className="mb-1 font-semibold">Try saying:</p>
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   <div>"Search for dengue symptoms"</div>
                   <div>"What is paracetamol used for?"</div>
