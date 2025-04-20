@@ -1,15 +1,17 @@
-
 import { useState, useEffect, useRef } from "react";
 import SearchBar from "@/components/ui/SearchBar";
 import { useNavigate } from "react-router-dom";
 import { Mic } from "lucide-react";
+import { useToast } from "@/components/ui/use-toast";
 
 const Hero = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [isListening, setIsListening] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [feedbackText, setFeedbackText] = useState("");
   const micRef = useRef<HTMLButtonElement>(null);
   const navigate = useNavigate();
+  const { toast } = useToast();
 
   useEffect(() => {
     setIsVisible(true);
@@ -29,6 +31,7 @@ const Hero = () => {
   
   const startVoiceRecognition = () => {
     setIsListening(true);
+    setFeedbackText("Listening...");
     
     if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -39,6 +42,7 @@ const Hero = () => {
       recognition.lang = 'en-US';
       
       recognition.onstart = () => {
+        setFeedbackText("Listening...");
         console.log('Voice recognition started');
       };
       
@@ -49,6 +53,7 @@ const Hero = () => {
           .join('');
         
         setSearchQuery(transcript);
+        setFeedbackText(`Command: ${transcript}`);
         console.log('Transcript:', transcript);
         
         processVoiceCommand(transcript);
@@ -57,55 +62,72 @@ const Hero = () => {
       recognition.onerror = (event) => {
         console.error('Voice recognition error:', event.error);
         setIsListening(false);
+        setFeedbackText("Sorry, I didn't catch that. Please try again.");
+        toast({
+          variant: "destructive",
+          title: "Voice Recognition Error",
+          description: "Please try again or use text input instead.",
+        });
       };
       
       recognition.onend = () => {
         console.log('Voice recognition ended');
         setIsListening(false);
+        setFeedbackText("");
       };
       
       recognition.start();
     } else {
       console.error('Speech recognition not supported in this browser');
       setIsListening(false);
+      toast({
+        variant: "destructive",
+        title: "Browser Not Supported",
+        description: "Voice recognition is only supported in Chrome and similar browsers.",
+      });
     }
   };
   
   const stopVoiceRecognition = () => {
     setIsListening(false);
+    setFeedbackText("");
   };
   
   const processVoiceCommand = (command: string) => {
     const lowerCommand = command.toLowerCase();
     
-    // Handle search commands
-    if (lowerCommand.includes('search for')) {
+    // Navigation commands
+    if (lowerCommand.includes('go to home')) {
+      navigate('/');
+    }
+    else if (lowerCommand.includes('open medications') || lowerCommand.includes('show medications')) {
+      navigate('/medications');
+    }
+    else if (lowerCommand.includes('show diseases') || lowerCommand.includes('open diseases')) {
+      navigate('/diseases');
+    }
+    else if (lowerCommand.includes('track period') || lowerCommand.includes('period tracker')) {
+      navigate('/health-tools?tab=period');
+    }
+    else if (lowerCommand.includes('open chat')) {
+      navigate('/chat-assistant');
+    }
+    else if (lowerCommand.includes('health tools')) {
+      navigate('/health-tools');
+    }
+    else if (lowerCommand.includes('pregnancy') || lowerCommand.includes('track pregnancy')) {
+      navigate('/health-tools?tab=pregnancy');
+    }
+    else if (lowerCommand.includes('heart rate')) {
+      navigate('/health-tools?tab=heartrate');
+    }
+    // Search commands
+    else if (lowerCommand.includes('search for')) {
       const searchTerm = lowerCommand.replace('search for', '').trim();
       setSearchQuery(searchTerm);
       handleSearch(searchTerm);
-    } 
-    // Handle "what is" questions
-    else if (lowerCommand.includes('what is') && lowerCommand.includes('used for')) {
-      const medication = lowerCommand.replace('what is', '').replace('used for', '').trim();
-      navigate(`/medications?search=${encodeURIComponent(medication)}`);
     }
-    // Handle direct navigation commands
-    else if (lowerCommand.includes('open heart rate')) {
-      navigate('/health-tools?tab=heartrate');
-    }
-    else if (lowerCommand.includes('track my period')) {
-      navigate('/health-tools?tab=period');
-    }
-    else if (lowerCommand.includes('start pregnancy')) {
-      navigate('/health-tools?tab=pregnancy');
-    }
-    else if (lowerCommand.includes('translate')) {
-      navigate('/health-tools?tab=translator');
-    }
-    else if (lowerCommand.includes('health news')) {
-      navigate('/health-news');
-    }
-    // Default - just search the term
+    // Default search behavior
     else {
       handleSearch(command);
     }
@@ -133,9 +155,25 @@ const Hero = () => {
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
             }`}
           >
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 drop-shadow-lg">
-              Your Health Knowledge Companion
-            </h1>
+            <div className="flex items-center justify-center gap-4 mb-6">
+              <div className="stethoscope-left animate-bounce-left">
+                <img 
+                  src="/lovable-uploads/ea5e5e27-20f3-4fab-ab40-4184a9301977.png" 
+                  alt="Stethoscope"
+                  className="w-12 h-12 object-contain"
+                />
+              </div>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white drop-shadow-lg">
+                Your Health Knowledge Companion
+              </h1>
+              <div className="stethoscope-right animate-bounce-right">
+                <img 
+                  src="/lovable-uploads/ea5e5e27-20f3-4fab-ab40-4184a9301977.png" 
+                  alt="Stethoscope"
+                  className="w-12 h-12 object-contain"
+                />
+              </div>
+            </div>
             
             <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto drop-shadow-md">
               Empowering your health journey with expert insights, comprehensive resources, and personalized guidance.
@@ -166,6 +204,14 @@ const Hero = () => {
               </button>
             </div>
 
+            {/* Voice feedback text */}
+            {feedbackText && (
+              <div className="text-white text-sm mb-4 animate-fade-in">
+                {feedbackText}
+              </div>
+            )}
+
+            {/* Stats section */}
             <div className="mt-10 grid grid-cols-3 gap-6 max-w-lg mx-auto text-center">
               {[
                 { count: "500+", label: "Diseases" },
@@ -187,8 +233,8 @@ const Hero = () => {
                 <p className="mb-1 font-semibold">Try saying:</p>
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   <div>"Search for dengue symptoms"</div>
-                  <div>"What is paracetamol used for?"</div>
-                  <div>"Open heart rate tracker"</div>
+                  <div>"Open medications"</div>
+                  <div>"Show diseases"</div>
                   <div>"Track my period"</div>
                 </div>
               </div>

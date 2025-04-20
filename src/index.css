@@ -233,6 +233,24 @@
   50% { box-shadow: 0 0 15px 5px rgba(255, 0, 0, 0.7); }
 }
 
+@keyframes bounce-left {
+  0%, 100% {
+    transform: translateX(0) rotate(-15deg);
+  }
+  50% {
+    transform: translateX(-10px) rotate(-5deg);
+  }
+}
+
+@keyframes bounce-right {
+  0%, 100% {
+    transform: translateX(0) rotate(15deg);
+  }
+  50% {
+    transform: translateX(10px) rotate(5deg);
+  }
+}
+
 .stethoscope-y {
   position: relative;
   height: 60px;
@@ -538,6 +556,14 @@
 
 .animate-hand-right {
   animation: hand-right 2s ease-in-out infinite;
+}
+
+.animate-bounce-left {
+  animation: bounce-left 3s ease-in-out infinite;
+}
+
+.animate-bounce-right {
+  animation: bounce-right 3s ease-in-out infinite;
 }
 
 @font-face {
