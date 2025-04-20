@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import SearchBar from "@/components/ui/SearchBar";
 import { useNavigate } from "react-router-dom";
-import { Stethoscope } from "lucide-react";
+import { Stethoscope, Hospital, Ambulance } from "lucide-react";
 
 const Hero = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -19,7 +19,6 @@ const Hero = () => {
     <section className="relative pt-32 pb-20 overflow-hidden">
       {/* Background Elements */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
-        {/* Updated Background Image with Medical Theme */}
         <div className="absolute inset-0 opacity-20">
           <img 
             src="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?q=80&w=2400&auto=format&fit=crop" 
@@ -28,7 +27,6 @@ const Hero = () => {
           />
         </div>
         
-        {/* Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-medico-900/70 to-medico-700/70"></div>
       </div>
 
@@ -40,19 +38,37 @@ const Hero = () => {
             }`}
           >
             <div className="relative inline-block mb-6">
-              <Stethoscope className="absolute -left-12 top-1/2 -translate-y-1/2 w-8 h-8 text-purple-400 animate-bounce" />
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 animate-pulse-soft drop-shadow-lg">
-                Your Health Knowledge Companion
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white drop-shadow-lg flex items-center justify-center gap-2">
+                <span className="relative">
+                  <span>Y</span>
+                  <Stethoscope className="absolute -top-6 -left-4 w-8 h-8 text-white/80 animate-stethoscope-move" />
+                </span>
+                <span>our</span>
+                <span className="relative">
+                  <span>H</span>
+                  <Hospital className="absolute -top-6 -left-2 w-8 h-8 text-white/80 animate-bounce" />
+                </span>
+                <span>ealth</span>
+                <span>Knowledge</span>
+                <span>Companion</span>
               </h1>
-              <Stethoscope className="absolute -right-12 top-1/2 -translate-y-1/2 w-8 h-8 text-pink-400 animate-bounce" />
             </div>
             
             <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto drop-shadow-md">
               Empowering your health journey with expert insights, comprehensive resources, and personalized guidance.
             </p>
             
-            <div className="transition-all duration-1000 delay-300 transform">
-              <SearchBar onSearch={handleSearch} />
+            <div className="transition-all duration-1000 delay-300 transform relative">
+              <div className="relative">
+                <SearchBar onSearch={handleSearch} />
+                <div className="absolute -left-6 bottom-2">
+                  <div className="w-4 h-4 rounded-full border-2 border-medico-500 animate-spin" />
+                </div>
+                <div className="absolute -right-6 bottom-2">
+                  <div className="w-4 h-4 rounded-full border-2 border-medico-500 animate-spin" />
+                </div>
+                <Ambulance className="absolute left-3 top-1/2 -translate-y-1/2 w-6 h-6 text-medico-500" />
+              </div>
             </div>
 
             <div className="mt-10 grid grid-cols-3 gap-6 max-w-lg mx-auto text-center transition-all duration-1000 delay-500 transform">
