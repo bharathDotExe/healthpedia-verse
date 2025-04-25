@@ -19,7 +19,7 @@ const MedicalReportReader = () => {
               {t("reportReaderTitle") || "Medical Report Reader"}
             </h1>
             <p className="text-center text-gray-600 mb-8 max-w-2xl mx-auto">
-              {t("reportReaderDescription") || "Upload your medical reports for AI analysis and explanation in simple language."}
+              {t("reportReaderDescription") || "Upload your medical reports for AI analysis and explanation using Google's Gemini technology."}
             </p>
             
             <MedicalReportTool />

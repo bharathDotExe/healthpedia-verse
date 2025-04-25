@@ -18,6 +18,9 @@ interface AnalysisResult {
   summary: string;
 }
 
+// Gemini API key
+const GEMINI_API_KEY = "AIzaSyBFADTPspo4jInrCn-5tzsbrS_HzxDZHvI";
+
 const MedicalReportTool = () => {
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -89,6 +92,7 @@ const MedicalReportTool = () => {
     }
   };
 
+  // Function to analyze report using Gemini API
   const analyzeReport = async () => {
     if (!extractedText) {
       toast({
@@ -102,34 +106,64 @@ const MedicalReportTool = () => {
     try {
       setIsAnalyzing(true);
       
-      // This is where you would integrate with Gemini API
-      // For now, we'll simulate a response
-      setTimeout(() => {
-        const mockAnalysis: AnalysisResult = {
-          explanation: "This is a comprehensive blood test report that measures various components in your blood.",
-          abnormalValues: [
-            { 
-              term: "Cholesterol (Total)", 
-              value: "240 mg/dL", 
-              explanation: "Your cholesterol is slightly elevated above the normal range (125-200 mg/dL). This may indicate increased risk for heart disease."
-            },
+      // Prepare the prompt for Gemini
+      const prompt = `
+        You are a medical expert analyzing a medical report. Please analyze the following medical report text and provide:
+        1. A simple explanation of what this report is about
+        2. Identify any abnormal values and explain what they mean in simple language
+        3. Provide recommendations based on the report
+        4. A brief summary of the report's findings
+        
+        Format your response as JSON with the following structure:
+        {
+          "explanation": "string",
+          "abnormalValues": [{"term": "string", "value": "string", "explanation": "string"}],
+          "recommendations": ["string"],
+          "summary": "string"
+        }
+        
+        Here is the medical report text:
+        ${extractedText}
+      `;
+
+      // Call the Gemini API
+      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${GEMINI_API_KEY}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          contents: [
             {
-              term: "White Blood Cells",
-              value: "11,500/μL",
-              explanation: "Your white blood cell count is elevated above the normal range (4,500-11,000/μL), which could indicate your body is fighting an infection."
+              parts: [
+                { text: prompt }
+              ]
             }
           ],
-          recommendations: [
-            "Consider dietary changes to reduce cholesterol intake",
-            "Follow up with your doctor about your elevated white blood cell count",
-            "Schedule a follow-up test in 3 months to track changes"
-          ],
-          summary: "Your report shows generally good health with slightly elevated cholesterol and white blood cell count which may require attention."
-        };
-        
-        setAnalysisResult(mockAnalysis);
-        setIsAnalyzing(false);
-      }, 2000);
+          generationConfig: {
+            temperature: 0.2,
+            maxOutputTokens: 2048
+          }
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error(`API call failed: ${response.status}`);
+      }
+
+      const data = await response.json();
+      
+      // Extract and parse the JSON response from Gemini
+      const geminiResponseText = data.candidates[0].content.parts[0].text;
+      const jsonMatch = geminiResponseText.match(/\{[\s\S]*\}/);
+      
+      if (jsonMatch) {
+        const analysisData = JSON.parse(jsonMatch[0]);
+        setAnalysisResult(analysisData);
+      } else {
+        // Fallback in case the API doesn't return valid JSON
+        throw new Error("Could not parse API response");
+      }
       
     } catch (error) {
       console.error("Analysis Error:", error);
@@ -138,6 +172,7 @@ const MedicalReportTool = () => {
         description: "There was an error analyzing your medical report. Please try again.",
         variant: "destructive",
       });
+    } finally {
       setIsAnalyzing(false);
     }
   };
