@@ -4,13 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Play, Pause, AlertCircle } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-
-interface AnalysisResult {
-  explanation: string;
-  abnormalValues: Array<{term: string, value: string, explanation: string}>;
-  recommendations: string[];
-  summary: string;
-}
+import { AnalysisResult } from "@/types/medical-report";
 
 interface ReportAnalysisProps {
   result: AnalysisResult;
