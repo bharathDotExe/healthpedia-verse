@@ -25,41 +25,56 @@ export const analyzeReportWithGemini = async (extractedText: string): Promise<An
     ${extractedText}
   `;
 
-  // Call the Gemini API
-  const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${GEMINI_API_KEY}`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      contents: [
-        {
-          parts: [
-            { text: prompt }
-          ]
+  try {
+    // Call the Gemini API with the correct endpoint (v1beta/models -> v1/models)
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1/models/gemini-pro:generateContent?key=${GEMINI_API_KEY}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        contents: [
+          {
+            parts: [
+              { text: prompt }
+            ]
+          }
+        ],
+        generationConfig: {
+          temperature: 0.2,
+          maxOutputTokens: 2048
         }
-      ],
-      generationConfig: {
-        temperature: 0.2,
-        maxOutputTokens: 2048
-      }
-    })
-  });
+      })
+    });
 
-  if (!response.ok) {
-    throw new Error(`API call failed: ${response.status}`);
-  }
+    if (!response.ok) {
+      throw new Error(`API call failed: ${response.status}`);
+    }
 
-  const data = await response.json();
-  
-  // Extract and parse the JSON response from Gemini
-  const geminiResponseText = data.candidates[0].content.parts[0].text;
-  const jsonMatch = geminiResponseText.match(/\{[\s\S]*\}/);
-  
-  if (jsonMatch) {
-    return JSON.parse(jsonMatch[0]);
-  } else {
-    // Fallback in case the API doesn't return valid JSON
-    throw new Error("Could not parse API response");
+    const data = await response.json();
+    
+    // Extract and parse the JSON response from Gemini
+    const geminiResponseText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!geminiResponseText) {
+      throw new Error("Invalid response format from Gemini API");
+    }
+    
+    const jsonMatch = geminiResponseText.match(/\{[\s\S]*\}/);
+    
+    if (jsonMatch) {
+      return JSON.parse(jsonMatch[0]);
+    } else {
+      // Fallback in case the API doesn't return valid JSON
+      throw new Error("Could not parse API response");
+    }
+  } catch (error) {
+    console.error("Gemini API Error:", error);
+    // Return a fallback response
+    return {
+      explanation: "We couldn't analyze your report at this time. Our AI service is experiencing difficulties.",
+      abnormalValues: [],
+      recommendations: ["Please try again later or consult with a healthcare professional directly."],
+      summary: "Analysis unavailable due to technical issues."
+    };
   }
 };

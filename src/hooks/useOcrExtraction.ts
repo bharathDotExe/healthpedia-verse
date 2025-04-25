@@ -18,6 +18,17 @@ export const useOcrExtraction = () => {
       return null;
     }
 
+    // Check for valid file type
+    const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'application/pdf'];
+    if (!validTypes.includes(file.type)) {
+      toast({
+        title: "Unsupported file type",
+        description: "Please upload a JPG, PNG, or PDF file.",
+        variant: "destructive",
+      });
+      return null;
+    }
+
     try {
       setIsProcessing(true);
       
@@ -26,8 +37,24 @@ export const useOcrExtraction = () => {
       await worker.loadLanguage('eng');
       await worker.initialize('eng');
       
-      // Process the image
-      const { data: { text } } = await worker.recognize(file);
+      // Process the image with improved configuration
+      const { data: { text } } = await worker.recognize(file, {
+        tessedit_ocr_engine_mode: 3, // More accurate mode
+        tessedit_create_pdf: '0',
+        tessedit_pageseg_mode: '6', // Assume a single uniform block of text
+      });
+      
+      // Check if extracted text is too short or empty
+      if (!text || text.trim().length < 5) {
+        toast({
+          title: "Text extraction failed",
+          description: "We couldn't detect enough text in your image. Please try with a clearer image or better lighting.",
+          variant: "destructive",
+        });
+        await worker.terminate();
+        return null;
+      }
+      
       setExtractedText(text);
       
       // Terminate worker
@@ -43,7 +70,7 @@ export const useOcrExtraction = () => {
       console.error("OCR Error:", error);
       toast({
         title: "Error processing image",
-        description: "There was an error extracting text from the image. Please try again.",
+        description: "There was an error extracting text from the image. Please try again with a clearer image.",
         variant: "destructive",
       });
       return null;

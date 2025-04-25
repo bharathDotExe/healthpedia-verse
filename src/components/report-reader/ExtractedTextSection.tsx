@@ -2,6 +2,7 @@
 import React from "react";
 import { Button } from "@/components/ui/button";
 import { Loader2 } from "lucide-react";
+import { Progress } from "@/components/ui/progress";
 
 interface ExtractedTextSectionProps {
   extractedText: string;
@@ -22,6 +23,15 @@ const ExtractedTextSection = ({
         <h4 className="font-medium mb-2">Extracted Text:</h4>
         <p className="text-sm whitespace-pre-line">{extractedText}</p>
       </div>
+      
+      {isAnalyzing && (
+        <div className="space-y-2">
+          <Progress value={75} className="h-2 transition-all" />
+          <p className="text-xs text-center text-gray-500">
+            Analyzing your report with AI. This may take a moment...
+          </p>
+        </div>
+      )}
       
       <Button 
         onClick={onAnalyze} 
