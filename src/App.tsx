@@ -17,6 +17,7 @@ import SymptomChecker from "./pages/SymptomChecker";
 import ChatAssistant from "./pages/ChatAssistant";
 import HealthTools from "./pages/HealthTools";
 import HealthNews from "./pages/HealthNews";
+import MedicalReportReader from "./pages/MedicalReportReader";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -45,6 +46,7 @@ const App = () => (
             <Route path="/chat-assistant" element={<ChatAssistant />} />
             <Route path="/health-tools" element={<HealthTools />} />
             <Route path="/health-news" element={<HealthNews />} />
+            <Route path="/report-reader" element={<MedicalReportReader />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </TooltipProvider>

@@ -1,5 +1,5 @@
 
-import { Calculator, Brain, Flame, Heart, Bandage, Stethoscope } from "lucide-react";
+import { Calculator, Brain, Flame, Heart, Bandage, Stethoscope, FileText } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
@@ -71,6 +71,17 @@ const healthTools = [
     iconBg: "bg-green-100",
     borderHover: "hover:border-green-200",
     link: "/symptom-checker"
+  },
+  {
+    id: "reports",
+    title: "Medical Report Reader",
+    description: "Upload medical reports for AI-powered analysis and simple explanation of your results.",
+    icon: <FileText size={28} />,
+    color: "bg-indigo-50",
+    textColor: "text-indigo-700",
+    iconBg: "bg-indigo-100",
+    borderHover: "hover:border-indigo-200",
+    link: "/report-reader"
   }
 ];
 
