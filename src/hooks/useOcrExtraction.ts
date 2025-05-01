@@ -37,11 +37,15 @@ export const useOcrExtraction = () => {
       await worker.loadLanguage('eng');
       await worker.initialize('eng');
       
-      // Process the image with improved configuration
+      // Process the image with proper configuration
+      // Using only valid properties according to Tesseract.js documentation
       const { data: { text } } = await worker.recognize(file, {
-        tessedit_ocr_engine_mode: 3, // More accurate mode
-        tessedit_create_pdf: '0',
-        tessedit_pageseg_mode: '6', // Assume a single uniform block of text
+        // Using only standard options supported by Tesseract.js
+        // Removed unsupported properties like tessedit_ocr_engine_mode
+        lang: 'eng',
+        // Using PSM to ensure better text recognition
+        // PSM (Page Segmentation Mode) 6 means "Assume a single uniform block of text"
+        psm: 6,
       });
       
       // Check if extracted text is too short or empty
