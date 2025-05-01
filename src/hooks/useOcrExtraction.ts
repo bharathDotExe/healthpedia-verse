@@ -38,15 +38,8 @@ export const useOcrExtraction = () => {
       await worker.initialize('eng');
       
       // Process the image with proper configuration
-      // Using only valid properties according to Tesseract.js documentation
-      const { data: { text } } = await worker.recognize(file, {
-        // Using only standard options supported by Tesseract.js
-        // Removed unsupported properties like tessedit_ocr_engine_mode
-        lang: 'eng',
-        // Using PSM to ensure better text recognition
-        // PSM (Page Segmentation Mode) 6 means "Assume a single uniform block of text"
-        psm: 6,
-      });
+      // Using only standard options supported by Tesseract.js
+      const { data: { text } } = await worker.recognize(file);
       
       // Check if extracted text is too short or empty
       if (!text || text.trim().length < 5) {
