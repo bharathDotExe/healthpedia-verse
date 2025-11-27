@@ -1,0 +1,4 @@
+project_id = "slncivkgsdmgwdtqtllm"
+
+[functions.search-medical-info]
+verify_jwt = false
