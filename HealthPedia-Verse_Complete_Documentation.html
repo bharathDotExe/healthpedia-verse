@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthPedia-Verse Documentation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        :root {
+            --primary: #5A4BFF; /* Deep indigo/purple from the image */
+            --primary-light: #f5f3ff;
+            --text-main: #4b5563; /* Gray text for paragraphs */
+            --bg-body: #ffffff;
+            --border: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: var(--text-main);
+            background: var(--bg-body);
+            line-height: 1.7;
+            font-size: 16px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Custom Cover Page Styling */
+        .cover-page {
+            border: 6px solid var(--primary);
+            padding: 80px 60px;
+            text-align: center;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+            page-break-after: always;
+        }
+
+        .cover-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .cover-subtitle {
+            font-size: 1.4rem;
+            color: var(--text-main);
+            margin-bottom: 60px;
+        }
+
+        .cover-icon {
+            margin-bottom: 60px;
+        }
+
+        .cover-divider {
+            width: 80%;
+            margin: 0 auto 40px auto;
+            border-top: 1px solid var(--border);
+        }
+
+        .cover-metadata {
+            text-align: left;
+            width: 80%;
+        }
+
+        .cover-metadata p {
+            font-size: 1.15rem;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+
+        .cover-metadata strong {
+            color: #111827;
+            display: inline-block;
+            width: 160px; /* Aligns the colons perfectly */
+        }
+
+        /* Headings all use the primary purple color */
+        h1, h2, h3, h4 {
+            color: var(--primary);
+            font-weight: 700;
+            margin-top: 2em;
+            margin-bottom: 0.8em;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            border-bottom: 2px solid var(--primary); /* Purple underline for H1 */
+            padding-bottom: 0.3em;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+        }
+
+        p {
+            margin-bottom: 1.2em;
+            color: var(--text-main);
+        }
+
+        /* Question Box Style from Image */
+        .question-box {
+            background-color: var(--primary-light); /* Light purple/gray background */
+            border-left: 4px solid var(--primary); /* Thick purple left border */
+            padding: 16px 20px;
+            margin: 24px 0 16px 0;
+            color: var(--primary); /* Purple text */
+            font-weight: 600;
+            border-radius: 0 6px 6px 0;
+            font-size: 1.05rem;
+        }
+
+        .answer-text {
+            margin-bottom: 2em;
+            color: var(--text-main);
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        ul, ol {
+            margin-bottom: 1.5em;
+            padding-left: 2em;
+        }
+
+        li {
+            margin-bottom: 0.5em;
+        }
+
+        strong {
+            font-weight: 600;
+            color: #111827; /* Darker bold text for general strong tags */
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid var(--border);
+            margin: 3em 0;
+        }
+
+        pre {
+            background: #1e1e1e;
+            padding: 1.5em;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            color: #d4d4d4;
+            font-size: 0.9em;
+            font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+        }
+
+        /* Print Specific Styles */
+        @media print {
+            body {
+                max-width: 100%;
+                padding: 0;
+                font-size: 11pt; /* Slightly smaller for print */
+                color: #333; /* Ensure readability */
+            }
+            
+            /* Retain colors for print */
+            h1, h2, h3, .question-box, .cover-page, .cover-title {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            .cover-page {
+                border: 6px solid var(--primary);
+                height: 95vh;
+                margin: 0;
+            }
+
+            /* Prevent page breaks inside question/answer pairs */
+            .question-box {
+                page-break-after: avoid;
+                page-break-inside: avoid;
+            }
+            
+            .answer-text {
+                page-break-inside: avoid;
+            }
+
+            pre, tr, img {
+                page-break-inside: avoid;
+            }
+
+            h1, h2, h3 {
+                page-break-after: avoid;
+            }
+            
+            .page-break {
+                page-break-after: always;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+<div class="cover-page">
+    <div class="cover-title">HealthPedia-Verse</div>
+    <div class="cover-subtitle">Software Architecture & Technical Documentation Guide</div>
+    
+    <div class="cover-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+        </svg>
+    </div>
+    
+    <hr class="cover-divider" />
+    
+    <div class="cover-metadata">
+        <p><strong>Prepared For:</strong> Project Demonstrations, Vivas & Technical Interviews</p>
+        <p><strong>Version:</strong> 1.0.0 (Production Release)</p>
+        <p><strong>Date:</strong> July 2026</p>
+        <p><strong>Document Type:</strong> Comprehensive System Architecture & API Guide</p>
+    </div>
+</div>
+<div style="page-break-after: always"></div><h1>Table of Contents</h1>
+<ol>
+<li><a href="#executive-summary">Executive Summary</a></li>
+<li><a href="#complete-application-workflow">Complete Application Workflow</a></li>
+<li><a href="#software-architecture">Software Architecture</a></li>
+<li><a href="#technology-stack">Technology Stack</a></li>
+<li><a href="#folder-structure">Folder Structure</a></li>
+<li><a href="#feature-documentation">Feature Documentation</a></li>
+<li><a href="#ai-features-documentation">AI Features Documentation</a></li>
+<li><a href="#user-roles">User Roles</a></li>
+<li><a href="#database-documentation">Database Documentation</a></li>
+<li><a href="#api-documentation">API Documentation</a></li>
+<li><a href="#authentication--security">Authentication &amp; Security</a></li>
+<li><a href="#performance-optimization">Performance Optimization</a></li>
+<li><a href="#seo--accessibility">SEO &amp; Accessibility</a></li>
+<li><a href="#deployment">Deployment</a></li>
+<li><a href="#error-handling">Error Handling</a></li>
+<li><a href="#future-enhancements">Future Enhancements</a></li>
+<li><a href="#interview--viva-preparation">Interview &amp; Viva Preparation</a></li>
+</ol>
+<hr>
+<div style="page-break-after: always"></div><h1>1. Executive Summary</h1>
+<h2>What is HealthPedia-Verse?</h2>
+<p>HealthPedia-Verse is an advanced, all-in-one digital healthcare platform designed to democratize medical information, provide AI-powered health assistance, and equip users with comprehensive health tracking tools. Built with a modern technology stack, it serves as a central hub for medical knowledge, symptom checking, and proactive health management. The platform leverages cutting-edge artificial intelligence to interpret complex medical reports and interact with users conversationally.</p>
+<h2>Problem Statement</h2>
+<p>The modern healthcare ecosystem faces several critical challenges:</p>
+<ul>
+<li><strong>Information Overload and Misinformation:</strong> Patients often struggle to find accurate, verified medical information online, leading to anxiety and incorrect self-diagnosis.</li>
+<li><strong>Complex Medical Jargon:</strong> Medical reports and test results are typically written in technical language that is incomprehensible to the average person.</li>
+<li><strong>Fragmented Health Tools:</strong> Users currently rely on multiple disjointed applications for period tracking, calorie counting, symptom checking, and first aid guidance.</li>
+<li><strong>Lack of Immediate Basic Guidance:</strong> In non-emergency situations, accessing preliminary medical advice can be time-consuming and expensive.</li>
+</ul>
+<h2>Project Objectives</h2>
+<p>HealthPedia-Verse was conceptualized and developed to address these exact problems through the following objectives:</p>
+<ol>
+<li><strong>Unify Health Tools:</strong> Consolidate disparate health trackers and calculators into a single, cohesive platform.</li>
+<li><strong>AI-Driven Accessibility:</strong> Utilize advanced Large Language Models (LLMs) to translate complex medical data into easily understandable insights.</li>
+<li><strong>Reliable Medical Repository:</strong> Provide a searchable, accurate database of diseases, viruses, and medications.</li>
+<li><strong>Multilingual Support:</strong> Break down language barriers in healthcare by providing real-time translation features.</li>
+</ol>
+<h2>Target Users</h2>
+<ul>
+<li><strong>Patients &amp; General Public:</strong> Individuals seeking to understand their health metrics, track daily health parameters, or understand medical reports.</li>
+<li><strong>Students &amp; Academics:</strong> Medical and nursing students requiring a quick reference for infectious diseases, viruses, and medications.</li>
+<li><strong>Healthcare Professionals:</strong> Clinicians who can use the platform as a supplementary educational tool for patient communication.</li>
+</ul>
+<h2>Key Features</h2>
+<ul>
+<li><strong>AI Medical Chatbot:</strong> A conversational AI assistant providing general health information and guidance.</li>
+<li><strong>Medical Report Analyzer:</strong> An OCR-powered tool integrated with AI to read, extract, and simplify physical medical reports.</li>
+<li><strong>Medical Information Search:</strong> Comprehensive databases covering Diseases, Medications, and Viruses.</li>
+<li><strong>Symptom Checker:</strong> An interactive tool to help users correlate their symptoms with potential conditions.</li>
+<li><strong>Health Tools &amp; Trackers:</strong> Includes a Diet Recommender, First Aid Helper, Heart Rate Tracker, Mental Health Screener, Period Tracker, Pregnancy Tracker, and Calorie Tracker.</li>
+<li><strong>Multilingual Support:</strong> A built-in language translator to make health information universally accessible.</li>
+</ul>
+<h2>Benefits</h2>
+<ul>
+<li><strong>Empowered Decision Making:</strong> Users are better informed about their health status and medical reports.</li>
+<li><strong>Enhanced Accessibility:</strong> Eliminates the barrier of complex medical terminology.</li>
+<li><strong>High Performance:</strong> Built as a Single Page Application (SPA) using React and Vite, ensuring near-instantaneous navigation and seamless user experience.</li>
+</ul>
+<hr>
+<div style="page-break-after: always"></div><h1>2. Complete Application Workflow</h1>
+<h2>High-Level User Journey</h2>
+<p>The workflow of HealthPedia-Verse is designed to be frictionless, prioritizing user experience and immediate access to critical tools.</p>
+<p><strong>Visitor → Landing Page → Feature Selection → Data Processing → AI/Database Interaction → Result Rendering</strong></p>
+<h3>Step-by-Step Workflow Execution</h3>
+<ol>
+<li><p><strong>Platform Entry (Landing Page):</strong></p>
+<ul>
+<li><strong>Frontend Workflow:</strong> The user navigates to the root URL (<code>/</code>). The <code>Index.tsx</code> component is rendered, utilizing Framer Motion for smooth entrance animations.</li>
+<li><strong>User Interaction:</strong> The user is presented with a dashboard-style grid of available tools (AI Assistant, Report Reader, Health Tools, etc.).</li>
+</ul>
+</li>
+<li><p><strong>Engaging with the Medical Report Reader:</strong></p>
+<ul>
+<li><strong>User Interaction:</strong> The user navigates to <code>/report-reader</code> and uploads an image of their blood test or medical report.</li>
+<li><strong>Frontend Workflow:</strong> The <code>MedicalReportReader.tsx</code> component handles the file upload. Tesseract.js is initialized on the client side to perform Optical Character Recognition (OCR).</li>
+<li><strong>Backend/AI Processing:</strong> The extracted raw text is sent via the <code>geminiService.ts</code> to the Google Gemini API. The prompt enforces a structured JSON response requesting explanations, abnormal values, and recommendations.</li>
+<li><strong>Result Rendering:</strong> The frontend receives the parsed JSON and dynamically renders easy-to-read cards highlighting abnormal metrics and simple explanations.</li>
+</ul>
+</li>
+<li><p><strong>Interacting with the AI Chatbot:</strong></p>
+<ul>
+<li><strong>User Interaction:</strong> The user types a health-related query in the Chat Assistant (<code>/chat-assistant</code>).</li>
+<li><strong>Data Flow:</strong> The message is appended to the local chat state. The <code>geminiService.ts</code> packages the conversation history and sends it to the Gemini API.</li>
+<li><strong>Feedback Loop:</strong> A loading state (typing indicator) is shown to the user until the AI stream is resolved and rendered in the chat UI.</li>
+</ul>
+</li>
+<li><p><strong>Using Health Trackers (e.g., Period/Pregnancy Tracker):</strong></p>
+<ul>
+<li><strong>User Interaction:</strong> User inputs baseline data (e.g., last period date, cycle length).</li>
+<li><strong>Frontend Workflow:</strong> Dedicated components (<code>PeriodTracker.tsx</code>, <code>PregnancyTracker.tsx</code>) utilize client-side date manipulation logic (via <code>date-fns</code>) to project future dates and display health milestones without requiring a database round-trip, ensuring maximum privacy and speed.</li>
+</ul>
+</li>
+<li><p><strong>Searching Medical Knowledgebase:</strong></p>
+<ul>
+<li><strong>User Interaction:</strong> User searches for a specific medication or disease.</li>
+<li><strong>Frontend Workflow:</strong> The search query filters local data arrays (or triggers a React Query fetch). The UI updates instantaneously using highly optimized React state management.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<div style="page-break-after: always"></div><h1>3. Software Architecture</h1>
+<h2>High-Level Architecture</h2>
+<p>HealthPedia-Verse employs a <strong>Client-Heavy, Serverless-Backend Architecture</strong>. This modern approach shifts the majority of rendering, state management, and even complex logic (like OCR) to the client side, while relying on managed cloud services (Supabase, Google Gemini AI) for backend capabilities.</p>
+<h3>Client-Server Architecture Diagram Flow</h3>
+<pre><code class="language-text">[ Client Browser (React SPA) ]
+       │           │
+       │(OCR)      │(HTTP Requests)
+       ▼           ▼
+[ Tesseract.js ] [ External APIs ]
+                 - Google Gemini API (AI Processing)
+                 - Supabase (Database/Auth - Configured)
+</code></pre>
+<h2>Frontend Architecture</h2>
+<p>The frontend is built on the <strong>Component-Based Architecture</strong> of React 18, heavily utilizing Hooks for state and side effects.</p>
+<ul>
+<li><strong>Routing Layer:</strong> <code>react-router-dom</code> intercepts URL changes and mounts respective page components (e.g., <code>Diseases.tsx</code>, <code>MedicalReportReader.tsx</code>) without page reloads.</li>
+<li><strong>State Management Layer:</strong> Local state is managed via <code>useState</code> and <code>useReducer</code>. Global server state and caching are handled by <code>@tanstack/react-query</code>. Context API (<code>LanguageContext.tsx</code>) manages global UI state like the selected language.</li>
+<li><strong>UI Component Layer:</strong> Built using a customized instance of <code>shadcn/ui</code>, utilizing <code>Radix UI</code> for accessible, unstyled primitives, and <code>Tailwind CSS</code> for utility-first styling.</li>
+</ul>
+<h2>AI Architecture</h2>
+<p>The intelligence of the platform is decoupled into a dedicated service (<code>geminiService.ts</code>). </p>
+<ul>
+<li><strong>Prompt Engineering:</strong> The architecture utilizes highly specific, structured prompts designed to coerce the LLM into returning deterministic JSON objects rather than free-text, ensuring the UI can reliably parse and render the AI&#39;s output.</li>
+<li><strong>Processing Flow:</strong> <ol>
+<li>Input Acquisition (Text/OCR) </li>
+<li>Prompt Assembly </li>
+<li>API Invocation (v1/models/gemini-pro) </li>
+<li>Output Parsing (Regex extraction of JSON) </li>
+<li>UI Hydration.</li>
+</ol>
+</li>
+</ul>
+<h2>Advantages of this Architecture</h2>
+<ul>
+<li><strong>Low Latency:</strong> Client-side processing (like OCR) reduces server costs and network latency.</li>
+<li><strong>High Scalability:</strong> Relying on serverless APIs (Gemini, Supabase) means the application can scale infinitely without manual server provisioning.</li>
+<li><strong>Maintainability:</strong> Strict separation of concerns (Services, Contexts, Pages, UI Components) ensures the codebase remains readable and extensible.</li>
+</ul>
+<div style="page-break-after: always"></div><h1>4. Technology Stack</h1>
+<p>HealthPedia-Verse is constructed using a robust, modern technology stack that prioritizes developer experience, application performance, and user interface aesthetics.</p>
+<h2>Core Framework</h2>
+<ul>
+<li><strong>React (v18.3.1):</strong> The core JavaScript library for building the user interface. Chosen for its component-based architecture, virtual DOM for rendering performance, and massive ecosystem.</li>
+<li><strong>TypeScript (v5.5.3):</strong> A strict syntactical superset of JavaScript that adds optional static typing. It is crucial for maintaining a large codebase, catching errors at compile-time rather than runtime, and providing superior intellisense in IDEs.</li>
+<li><strong>Vite (v5.4.1):</strong> The build tool and development server. Chosen over Webpack/Create React App for its incredibly fast Hot Module Replacement (HMR) and optimized build speeds using ESBuild.</li>
+</ul>
+<h2>UI &amp; Styling</h2>
+<ul>
+<li><strong>Tailwind CSS (v3.4.11):</strong> A utility-first CSS framework. It allows for rapid UI development without writing custom CSS files. It ensures styling consistency and significantly reduces the final CSS bundle size.</li>
+<li><strong>shadcn/ui:</strong> A collection of re-usable components. Unlike traditional component libraries, shadcn/ui components are copied directly into the codebase (<code>src/components/ui/</code>), allowing absolute customization.</li>
+<li><strong>Radix UI:</strong> The underlying accessible primitives used by shadcn/ui (e.g., Dialog, Popover, Select). It handles complex accessibility (a11y) requirements like keyboard navigation and screen reader support out of the box.</li>
+<li><strong>Framer Motion:</strong> Used for complex, fluid, and physics-based animations (like page transitions and element reveals) that enhance the premium feel of the application.</li>
+<li><strong>Lucide React:</strong> A beautiful, consistent icon library.</li>
+</ul>
+<h2>Data Management &amp; Networking</h2>
+<ul>
+<li><strong>React Query (@tanstack/react-query):</strong> Powerful asynchronous state management. It handles caching, background updates, and stale data fetching automatically.</li>
+<li><strong>React Router DOM (v6):</strong> Handles client-side routing, enabling the Single Page Application (SPA) experience without browser reloads.</li>
+</ul>
+<h2>AI &amp; Advanced Features</h2>
+<ul>
+<li><strong>Google Gemini API:</strong> The Large Language Model (LLM) powering the chat assistant and medical report analysis. Chosen for its advanced reasoning capabilities and generous developer access.</li>
+<li><strong>Tesseract.js (v4.1.1):</strong> A pure Javascript port of the popular Tesseract OCR engine. It runs directly in the browser via WebAssembly, allowing the app to extract text from uploaded medical report images without sending the image to a server (improving privacy).</li>
+<li><strong>Date-fns:</strong> A comprehensive, modern JavaScript date utility library used extensively in the Period and Pregnancy trackers for date math.</li>
+</ul>
+<h2>Backend &amp; Infrastructure</h2>
+<ul>
+<li><strong>Supabase:</strong> An open-source Firebase alternative. While the frontend handles the core logic, the Supabase client (<code>@supabase/supabase-js</code>) is integrated and configured in the architecture to support future user authentication and database persistence.</li>
+<li><strong>ESLint &amp; Prettier:</strong> Ensures code quality and consistent formatting across the team.</li>
+</ul>
+<hr>
+<div style="page-break-after: always"></div><h1>5. Folder Structure</h1>
+<p>The project follows a modular, feature-based folder structure designed for scalability and separation of concerns.</p>
+<pre><code class="language-text">healthpedia-verse/
+├── public/                 # Static assets (images, icons) served directly
+├── supabase/               # Backend configuration for Supabase
+│   └── functions/          # Edge functions (if applicable)
+├── src/                    # Main application source code
+│   ├── components/         # Reusable React components
+│   │   ├── calculators/    # BMI, Calorie calculators
+│   │   ├── chatbot/        # Chat interface components
+│   │   ├── health-tools/   # Trackers and mental health tools
+│   │   ├── layout/         # Headers, Footers, Navigation
+│   │   ├── report-reader/  # OCR and report analysis UI
+│   │   ├── symptom-checker/# Interactive symptom selection
+│   │   └── ui/             # shadcn/ui generic primitives
+│   ├── contexts/           # React Context providers (e.g., LanguageContext)
+│   ├── data/               # Static mock data or initial database seeds
+│   ├── hooks/              # Custom React hooks (e.g., use-toast)
+│   ├── integrations/       # External service configurations
+│   │   └── supabase/       # Supabase client instantiation
+│   ├── lib/                # Utility functions and shared constants
+│   ├── models/             # TypeScript interfaces and type definitions
+│   ├── pages/              # Top-level route components (Views)
+│   ├── services/           # API interaction logic (e.g., geminiService.ts)
+│   ├── types/              # Global TypeScript types (medical-report.ts)
+│   └── utils/              # Helper functions (languageUtils.ts)
+├── .env                    # Environment variables (API keys)
+├── components.json         # shadcn/ui configuration
+├── package.json            # Project dependencies and npm scripts
+├── tailwind.config.ts      # Tailwind CSS theme and design system config
+├── tsconfig.json           # TypeScript compiler configuration
+└── vite.config.ts          # Vite bundler configuration
+</code></pre>
+<h3>Key Directory Responsibilities:</h3>
+<ul>
+<li><strong><code>src/pages/</code></strong>: Contains the &quot;Screens&quot; of the app. These components should ideally not contain complex UI logic, but rather compose components from <code>src/components/</code>.</li>
+<li><strong><code>src/components/ui/</code></strong>: Strict atomic design. These are dumb components (buttons, inputs) that rely entirely on props.</li>
+<li><strong><code>src/services/</code></strong>: Abstracts away network requests. The UI should never call <code>fetch</code> directly; it calls a service method.</li>
+</ul>
+<hr>
+<div style="page-break-after: always"></div><h1>6. Feature Documentation</h1>
+<h2>6.1 Medical Information Search (Diseases, Medications, Viruses)</h2>
+<p><strong>Purpose:</strong> Provides a vast, easily navigable encyclopedia of medical knowledge.
+<strong>Workflow:</strong> </p>
+<ol>
+<li>User navigates to <code>/diseases</code>, <code>/medications</code>, or <code>/viruses</code>.</li>
+<li>A list of medical entities is rendered.</li>
+<li>The user utilizes a search bar to filter the list instantly.</li>
+<li>Clicking an item navigates to a detailed view (<code>/details/:type/:id</code>).
+<strong>Implementation:</strong> Powered by optimized React components. The data is mapped iteratively. The detail view uses React Router&#39;s dynamic URL parameters (<code>useParams</code>) to fetch and render the specific entity&#39;s data.</li>
+</ol>
+<h2>6.2 Symptom Checker</h2>
+<p><strong>Purpose:</strong> Assists users in correlating their physical symptoms with potential conditions to decide if they need professional medical attention.
+<strong>Implementation:</strong> Located in <code>src/pages/SymptomChecker.tsx</code>. 
+<strong>Frontend Workflow:</strong> It utilizes a multi-step form or interactive selection process where users check off symptoms. Based on the selected combination, it cross-references an internal mapping to suggest possible causes.</p>
+<h2>6.3 Health Tools Suite</h2>
+<p>The platform includes several standalone tools located in <code>src/components/health-tools/</code> and <code>src/components/trackers/</code>.</p>
+<h3>Period Tracker (<code>PeriodTracker.tsx</code>)</h3>
+<p><strong>Purpose:</strong> Helps individuals track their menstrual cycle and predict future periods and ovulation windows.
+<strong>Implementation:</strong> Utilizes <code>date-fns</code> for precise calendar mathematics. It calculates future dates based on a user-provided last period date and average cycle length.</p>
+<h3>Pregnancy Tracker (<code>PregnancyTracker.tsx</code>)</h3>
+<p><strong>Purpose:</strong> Tracks pregnancy milestones based on the estimated due date or last menstrual period.
+<strong>Implementation:</strong> Renders a progress bar and provides week-by-week developmental information.</p>
+<h3>Heart Rate Tracker (<code>HeartRateTracker.tsx</code>)</h3>
+<p><strong>Purpose:</strong> Allows users to log their heart rate over time to monitor cardiovascular health.
+<strong>Implementation:</strong> Utilizes Recharts (<code>recharts</code>) to visually plot heart rate data points on an interactive line chart.</p>
+<h3>Diet Recommendation &amp; Calorie Calculator</h3>
+<p><strong>Purpose:</strong> Provides nutritional guidance and helps users calculate their daily caloric needs based on their Basal Metabolic Rate (BMR).
+<strong>Implementation:</strong> Uses standard medical formulas (like the Mifflin-St Jeor equation) inside <code>BMICalculator.tsx</code> and <code>CalorieCalculator.tsx</code> to process user input (weight, height, age, gender, activity level) and output personalized metabolic targets.</p>
+<h2>6.4 Language Translator</h2>
+<p><strong>Purpose:</strong> Ensures the platform is accessible to non-English speakers.
+<strong>Implementation:</strong> Managed by <code>LanguageContext.tsx</code> and utility maps in <code>languageUtils.ts</code>. It acts as a global state wrapper, allowing components to subscribe to the current language and swap text labels dynamically.</p>
+<div style="page-break-after: always"></div><h1>7. AI Features Documentation</h1>
+<p>Artificial Intelligence is the cornerstone of HealthPedia-Verse, transforming it from a static directory into an interactive, intelligent companion. The platform integrates the <strong>Google Gemini API</strong> (<code>gemini-pro</code>) to power its core AI features.</p>
+<h2>7.1 AI Medical Chatbot (<code>ChatAssistant.tsx</code>)</h2>
+<p><strong>Architecture &amp; Workflow:</strong></p>
+<ol>
+<li><strong>User Input:</strong> The user types a query into the chat interface.</li>
+<li><strong>State Update:</strong> The message is appended to a local React state array (<code>messages</code>), triggering a UI re-render to show the user&#39;s message immediately.</li>
+<li><strong>API Orchestration:</strong> The <code>geminiService.ts</code> is invoked. It packages the user&#39;s message alongside a system prompt that dictates the AI&#39;s persona (e.g., &quot;You are a helpful medical assistant...&quot;).</li>
+<li><strong>Response Generation:</strong> The Gemini model processes the prompt and returns a generated response.</li>
+<li><strong>UI Hydration:</strong> The response is appended to the <code>messages</code> array, and the UI updates to display the AI&#39;s advice.</li>
+</ol>
+<p><strong>Limitations &amp; Safety Measures:</strong></p>
+<ul>
+<li><strong>Disclaimer Enforcement:</strong> The UI explicitly states that the AI is not a substitute for professional medical advice.</li>
+<li><strong>Temperature Control:</strong> The API call is configured with a low <code>temperature</code> parameter (e.g., <code>0.2</code>) to reduce hallucination and ensure deterministic, highly factual responses.</li>
+</ul>
+<h2>7.2 Medical Report Analyzer (<code>MedicalReportReader.tsx</code>)</h2>
+<p>This feature bridges the physical and digital healthcare worlds, allowing users to understand their paper reports.</p>
+<p><strong>AI Architecture &amp; Data Flow:</strong></p>
+<ol>
+<li><strong>Image Acquisition:</strong> The user uploads a photo of a medical report.</li>
+<li><strong>Client-Side OCR:</strong> <code>tesseract.js</code> reads the image directly in the browser, outputting raw, unstructured text.</li>
+<li><strong>Prompt Engineering:</strong> The raw text is injected into a highly structured prompt in <code>geminiService.ts</code>:<blockquote>
+<p><em>&quot;You are a medical expert... Format your response as JSON with the following structure: { explanation, abnormalValues, recommendations, summary }... Here is the text: [Extracted Text]&quot;</em></p>
+</blockquote>
+</li>
+<li><strong>LLM Parsing:</strong> The Gemini API processes the unstructured text, identifies medical anomalies, and formats the output strictly as the requested JSON.</li>
+<li><strong>Data Extraction:</strong> The backend service uses Regex (<code>/\{[\s\S]*\}/</code>) to safely extract the JSON string from the Markdown response provided by Gemini, and parses it into a strongly typed TypeScript object (<code>AnalysisResult</code>).</li>
+<li><strong>Visualization:</strong> The UI maps over the <code>abnormalValues</code> array, rendering distinct visual cards (e.g., highlighting high cholesterol in red) to make the data instantly digestible.</li>
+</ol>
+<hr>
+<div style="page-break-after: always"></div><h1>8. User Roles</h1>
+<p>Currently, the application architecture supports a unified user experience, but it is architected with Supabase to support Role-Based Access Control (RBAC) in the future.</p>
+<h2>8.1 General Public (Unauthenticated / Standard User)</h2>
+<ul>
+<li><strong>Permissions:</strong> Full access to read-only databases (Diseases, Medications, Viruses), usage of standalone calculators (BMI, Calorie), and basic Symptom Checking.</li>
+<li><strong>Restrictions:</strong> Cannot save historical data (like past medical reports or heart rate logs) across sessions unless stored locally in the browser (<code>localStorage</code>).</li>
+<li><strong>Workflow:</strong> Enters the site → Uses tools → Leaves. Data is ephemeral.</li>
+</ul>
+<h2>8.2 Authenticated User (Planned via Supabase)</h2>
+<ul>
+<li><strong>Permissions:</strong> Can save profiles, track historical data (Period, Pregnancy, Heart Rate), and maintain a history of AI Chatbot conversations and analyzed medical reports.</li>
+<li><strong>Workflow:</strong> Logs in via Supabase Auth → Accesses personalized dashboard → Saves tracker data securely to the database.</li>
+</ul>
+<h2>8.3 Administrator (Planned)</h2>
+<ul>
+<li><strong>Permissions:</strong> Can access the backend CMS to update the databases of Diseases and Medications, view platform analytics, and manage users.</li>
+</ul>
+<hr>
+<div style="page-break-after: always"></div><h1>9. Database Documentation</h1>
+<p>The platform utilizes <strong>Supabase (PostgreSQL)</strong> for its persistent data layer, mapped via <code>@supabase/supabase-js</code>. </p>
+<h2>Database Architecture</h2>
+<p>Supabase provides a fully managed Postgres database. The architecture relies on Row Level Security (RLS) to ensure data privacy directly at the database layer, allowing the React frontend to query the database securely without a traditional Node.js middleware server.</p>
+<h2>Data Flow</h2>
+<pre><code class="language-text">[ React Component ] &lt;──(Supabase Client)──&gt; [ Supabase API Gateway ] &lt;──&gt; [ PostgreSQL ]
+</code></pre>
+<h2>Future Schema Design (Example for Trackers)</h2>
+<p>While currently relying on local state for some features, the schema design for full implementation includes:</p>
+<h3><code>profiles</code> Table</h3>
+<ul>
+<li><code>id</code> (UUID, Primary Key, references <code>auth.users</code>)</li>
+<li><code>full_name</code> (Text)</li>
+<li><code>created_at</code> (Timestamp)</li>
+</ul>
+<h3><code>health_logs</code> Table</h3>
+<ul>
+<li><code>id</code> (UUID, Primary Key)</li>
+<li><code>user_id</code> (UUID, Foreign Key)</li>
+<li><code>log_type</code> (Enum: &#39;heart_rate&#39;, &#39;period&#39;, &#39;weight&#39;)</li>
+<li><code>value</code> (JSONB - flexible for different tracker metrics)</li>
+<li><code>recorded_at</code> (Timestamp)</li>
+</ul>
+<h2>Database Optimization Best Practices</h2>
+<ul>
+<li><strong>Indexes:</strong> Primary keys are automatically indexed. Indexes should be added on <code>user_id</code> columns to speed up specific user queries.</li>
+<li><strong>JSONB:</strong> Using JSONB for <code>value</code> in the <code>health_logs</code> table allows the schema to adapt to new health trackers without requiring database migrations.</li>
+</ul>
+<hr>
+<div style="page-break-after: always"></div><h1>10. API Documentation</h1>
+<h2>10.1 External API: Google Gemini</h2>
+<p><strong>Purpose:</strong> AI Generation and Analysis.</p>
+<ul>
+<li><strong>Endpoint:</strong> <code>POST https://generativelanguage.googleapis.com/v1/models/gemini-pro:generateContent</code></li>
+<li><strong>Authentication:</strong> Query parameter <code>?key=GEMINI_API_KEY</code></li>
+<li><strong>Request Payload:</strong><pre><code class="language-json">{
+  &quot;contents&quot;: [{ &quot;parts&quot;: [{ &quot;text&quot;: &quot;Prompt string here&quot; }] }],
+  &quot;generationConfig&quot;: { &quot;temperature&quot;: 0.2, &quot;maxOutputTokens&quot;: 2048 }
+}
+</code></pre>
+</li>
+<li><strong>Response Handling:</strong> The application expects a JSON payload containing <code>candidates[0].content.parts[0].text</code>. The service explicitly catches errors and returns a fallback mock response to prevent application crashes.</li>
+</ul>
+<h2>10.2 Supabase API</h2>
+<p><strong>Purpose:</strong> Authentication and Database operations.</p>
+<ul>
+<li><strong>Endpoint:</strong> Managed via <code>import.meta.env.VITE_SUPABASE_URL</code></li>
+<li><strong>Authentication:</strong> Handled automatically by the <code>@supabase/supabase-js</code> client using the <code>VITE_SUPABASE_PUBLISHABLE_KEY</code>.</li>
+<li><strong>Usage:</strong> Initialized in <code>src/integrations/supabase/client.ts</code> with local storage persistence enabled for session management.</li>
+</ul>
+<div style="page-break-after: always"></div><h1>11. Authentication &amp; Security</h1>
+<p>Security is a primary concern, especially when dealing with health-related information.</p>
+<h2>Current Security Implementations</h2>
+<ul>
+<li><strong>Environment Variables:</strong> API keys (like Supabase URLs and Gemini Keys) are managed via <code>.env</code> files and exposed to Vite using the <code>VITE_</code> prefix. This prevents sensitive configurations from being hardcoded into the source repository.</li>
+<li><strong>Client-Side Data Sanitization:</strong> React inherently protects against Cross-Site Scripting (XSS) by escaping string variables in JSX.</li>
+<li><strong>API Protection:</strong> The Gemini Service explicitly catches and sanitizes API failures, ensuring that internal error stack traces are never exposed to the end user.</li>
+</ul>
+<h2>Planned Supabase Security Architecture</h2>
+<ul>
+<li><strong>Authentication Flow:</strong> Users will authenticate via Email/Password or OAuth (Google). Supabase issues a JWT (JSON Web Token) stored in local storage.</li>
+<li><strong>Row Level Security (RLS):</strong> Policies will be applied in the PostgreSQL database. E.g., <code>CREATE POLICY &quot;Users can only view their own logs&quot; ON health_logs FOR SELECT USING (auth.uid() = user_id);</code> This ensures that even if an attacker manipulates the client application, the database will reject unauthorized queries.</li>
+</ul>
+<hr>
+<div style="page-break-after: always"></div><h1>12. Performance Optimization</h1>
+<p>HealthPedia-Verse is optimized to deliver a near-instantaneous experience, crucial for users seeking immediate medical guidance.</p>
+<h2>Optimization Strategies Implemented</h2>
+<ul>
+<li><strong>Vite Build System:</strong> Vite leverages Rollup under the hood for production builds, utilizing efficient <strong>Code Splitting</strong>. This means the user only downloads the JavaScript required for the initial page load, fetching additional chunks as they navigate.</li>
+<li><strong>Client-Side Routing:</strong> <code>react-router-dom</code> prevents full page refreshes. Transitioning between the Dashboard and the Chatbot is instantaneous because the DOM is updated virtually.</li>
+<li><strong>Asset Optimization:</strong> Icons are implemented using <code>lucide-react</code>, which renders inline SVGs rather than downloading large icon font files or image assets.</li>
+<li><strong>React Query Caching:</strong> When a user navigates away from a medical detail page and returns, <code>@tanstack/react-query</code> serves the cached data instantly (<code>staleTime</code> is set to 5 minutes in <code>App.tsx</code>) while silently fetching updates in the background.</li>
+<li><strong>Tesseract WebAssembly:</strong> OCR happens in a background web worker thread using WebAssembly, ensuring that the main UI thread remains unblocked and responsive during heavy image processing.</li>
+</ul>
+<hr>
+<div style="page-break-after: always"></div><h1>13. SEO &amp; Accessibility</h1>
+<p>While a Single Page Application (SPA), HealthPedia-Verse employs strategies to maintain high discoverability and usability.</p>
+<h2>SEO Strategy</h2>
+<ul>
+<li><strong>Semantic HTML:</strong> The platform utilizes standard HTML5 semantic tags (<code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>) ensuring search engine crawlers understand the page structure.</li>
+<li><strong>React Helmet (Planned):</strong> For dynamic routing (like <code>/details/:type/:id</code>), meta tags should be dynamically injected to ensure each disease or medication page is uniquely indexed by Google.</li>
+</ul>
+<h2>Accessibility (a11y)</h2>
+<ul>
+<li><strong>Radix UI Primitives:</strong> By using <code>shadcn/ui</code> built on Radix, complex interactive elements (like modal dialogs and dropdowns) automatically manage ARIA attributes, focus trapping, and keyboard navigation.</li>
+<li><strong>Contrast &amp; Typography:</strong> Tailwind CSS is used to enforce high-contrast text and readable font sizing, adhering to WCAG (Web Content Accessibility Guidelines) standards.</li>
+</ul>
+<hr>
+<div style="page-break-after: always"></div><h1>14. Deployment</h1>
+<p>The application is designed for modern static hosting environments.</p>
+<h2>Deployment Workflow</h2>
+<ol>
+<li><strong>Build Process:</strong> The developer runs <code>npm run build</code>. Vite compiles the React/TypeScript code into highly optimized, minified HTML, CSS, and JS files located in a <code>dist/</code> folder.</li>
+<li><strong>Environment Configuration:</strong> During the build step in the CI/CD pipeline, environment variables (<code>VITE_SUPABASE_URL</code>, etc.) are injected into the build.</li>
+<li><strong>Hosting:</strong> The <code>dist/</code> directory is deployed to a CDN-backed static host such as Vercel, Netlify, or Lovable&#39;s native hosting.</li>
+</ol>
+<h2>Continuous Integration/Continuous Deployment (CI/CD)</h2>
+<p>Because the project structure is decoupled from a traditional backend server, deployment is frictionless. Pushing code to the main branch of a linked GitHub repository can trigger an automatic build and global edge deployment on platforms like Vercel.</p>
+<hr>
+<div style="page-break-after: always"></div><h1>15. Error Handling</h1>
+<p>Robust error handling ensures the application fails gracefully.</p>
+<h2>Global and Local Handling</h2>
+<ul>
+<li><strong>API Failures:</strong> The <code>geminiService.ts</code> wraps the <code>fetch</code> call in a <code>try...catch</code> block. If the API fails (e.g., rate limit exceeded or network down), it returns a structured fallback object rather than throwing an unhandled exception. This allows the UI to display a polite &quot;Service Unavailable&quot; message instead of a blank white screen.</li>
+<li><strong>404 Routing:</strong> A wildcard route (<code>&lt;Route path=&quot;*&quot; element={&lt;NotFound /&gt;} /&gt;</code>) catches all invalid URLs and renders a custom, helpful 404 error page.</li>
+<li><strong>UI Notifications:</strong> The <code>sonner</code> and <code>shadcn/ui</code> toast systems are used globally to alert the user of transient errors (e.g., &quot;Failed to upload image&quot;) without interrupting their workflow.</li>
+</ul>
+<hr>
+<div style="page-break-after: always"></div><h1>16. Future Enhancements</h1>
+<p>The current architecture is highly extensible, allowing for the addition of enterprise-grade features:</p>
+<ol>
+<li><strong>User Authentication &amp; Cloud Sync:</strong> Integrating Supabase Auth to allow users to log in across devices and sync their tracker data and chat histories to the cloud.</li>
+<li><strong>Telemedicine Integration:</strong> Adding a WebRTC-based video consultation feature, allowing users to connect with verified doctors directly through the platform.</li>
+<li><strong>Wearable Device Integration:</strong> Connecting to Apple HealthKit or Google Fit APIs to automatically import heart rate, step count, and sleep data into the HealthPedia-Verse dashboard.</li>
+<li><strong>AI Predictive Analytics:</strong> Training a custom model to analyze long-term user logs (from the trackers) to predict potential health anomalies before they become critical.</li>
+<li><strong>Progressive Web App (PWA):</strong> Adding a Service Worker and <code>manifest.json</code> to allow users to install HealthPedia-Verse on their mobile devices and use offline capabilities for basic trackers.</li>
+</ol>
+<div style="page-break-after: always"></div><h1>17. Interview &amp; Viva Preparation</h1>
+<p>This section contains a comprehensive list of technical and conceptual questions designed for project presentations, viva examinations, and technical interviews based on the HealthPedia-Verse project.</p>
+<h2>Section A: Project Overview &amp; System Design</h2>
+<div class="question-box">1. What is the core objective of the HealthPedia-Verse project?</div>
+<p class="answer-text">The core objective is to democratize healthcare information by providing a unified platform where users can access verified medical information, utilize AI-powered tools to understand complex medical reports, and track personal health metrics without needing to switch between multiple disjointed applications.</p>
+<div class="question-box">2. Explain the high-level architecture of your application.</div>
+<p class="answer-text">The application uses a Client-Heavy, Serverless architecture. The frontend is a Single Page Application (SPA) built with React and Vite. Instead of a traditional monolithic Node.js/Express backend, we rely on managed third-party services: Google Gemini API for all Artificial Intelligence processing and Supabase (PostgreSQL) for our persistent data layer. The client handles rendering, state management, and API orchestration directly.</p>
+<div class="question-box">3. Why did you choose Vite over Create React App (CRA)?</div>
+<p class="answer-text">Vite was chosen for its vastly superior developer experience and build performance. CRA uses Webpack, which bundles the entire application before it can be served during development, causing slow start times. Vite uses ESBuild (written in Go), which pre-bundles dependencies 10-100x faster, and uses native ES modules to provide instant Hot Module Replacement (HMR).</p>
+<div class="question-box">4. How does the Medical Report Analyzer work? Explain the data flow.</div>
+<p class="answer-text">When a user uploads a report image, we use Tesseract.js to perform Optical Character Recognition (OCR) directly in the browser. This extracts the raw text. We then send this raw text to the Google Gemini API using a strict, structured prompt requesting a JSON response containing simple explanations and abnormal value flags. Once Gemini returns the JSON, our React frontend parses it and renders visual cards for the user.</p>
+<div class="question-box">5. What are the advantages of doing OCR on the client-side instead of the backend?</div>
+<p class="answer-text">Client-side OCR using WebAssembly (via Tesseract.js) provides significant privacy benefits because the user&#39;s sensitive medical images are never uploaded to our servers. It also reduces our server bandwidth and compute costs, allowing the application to scale infinitely at a lower cost.</p>
+<div class="question-box">6. If this app scales to 1 million users, what parts of your architecture would fail first?</div>
+<p class="answer-text">Since we use serverless APIs, the compute layer (React on CDN) scales effortlessly. However, the external API rate limits (Google Gemini API limits per minute) would fail first. To mitigate this, we would need to implement an API Gateway pattern with load balancing, caching for identical queries, and request queuing.</p>
+<div class="question-box">7. How do you ensure the AI does not give fatal medical advice?</div>
+<p class="answer-text">We implement multiple safeguards. First, via prompt engineering, we strictly instruct the LLM to act as an assistant, not a doctor. Second, we use a low temperature setting (0.2) to reduce hallucination and ensure deterministic answers. Finally, at the UI level, we enforce permanent, un-hideable disclaimers stating that the AI output is not professional medical advice.</p>
+<h2>Section B: Frontend Framework (React &amp; TypeScript)</h2>
+<div class="question-box">8. What is the Virtual DOM and how does React use it in this project?</div>
+<p class="answer-text">The Virtual DOM is a lightweight JavaScript representation of the actual HTML DOM. When state changes in our application (e.g., a user types in the chat), React creates a new Virtual DOM, compares it to the previous one (a process called &quot;diffing&quot;), and calculates the minimum number of changes required. It then updates the actual DOM in one highly optimized batch, ensuring fast performance.</p>
+<div class="question-box">9. Why did you use TypeScript instead of standard JavaScript?</div>
+<p class="answer-text">TypeScript provides static typing, which allows us to catch errors during development (compile-time) rather than when the user is using the app (runtime). For example, by defining an <code>AnalysisResult</code> interface for the medical report data, the IDE ensures we don&#39;t accidentally try to render a property that doesn&#39;t exist, preventing fatal crashes.</p>
+<div class="question-box">10. What is the difference between <code>useState</code> and <code>useRef</code>? Where would you use them?</div>
+<p class="answer-text"><code>useState</code> is used for data that, when changed, should trigger the component to re-render (e.g., opening a modal, or the current text in an input field). <code>useRef</code> is used to store a mutable value that does <em>not</em> cause a re-render when changed, or to directly access an HTML DOM element (like accessing a file <code>&lt;input&gt;</code> to trigger an upload programmatically).</p>
+<div class="question-box">11. Explain how you handled routing in this application.</div>
+<p class="answer-text">We used <code>react-router-dom</code> v6. It intercepts browser URL changes and swaps out React components without making a full HTTP request to the server for a new HTML page. This is what creates the seamless, app-like &quot;Single Page Application&quot; experience.</p>
+<div class="question-box">12. How does <code>@tanstack/react-query</code> improve upon standard <code>useEffect</code> fetching?</div>
+<p class="answer-text">If we used <code>useEffect</code> to fetch data, we would have to manually manage loading states, error states, and caching. React Query handles all of this automatically. It caches the data, automatically deduplicates multiple requests for the same data, and performs background refetching (stale-while-revalidate), making the app feel much faster and more resilient.</p>
+<h2>Section C: UI/UX &amp; Styling</h2>
+<div class="question-box">13. Why did you choose Tailwind CSS over standard CSS or SASS?</div>
+<p class="answer-text">Tailwind is a utility-first framework. Instead of writing custom CSS classes and context-switching between files, we apply styling directly in the JSX (e.g., <code>className=&quot;text-red-500 font-bold&quot;</code>). This prevents CSS bloat, ensures a completely consistent design system, and automatically removes unused CSS during the production build.</p>
+<div class="question-box">14. What is <code>shadcn/ui</code> and how is it different from Material UI or Bootstrap?</div>
+<p class="answer-text">Material UI and Bootstrap are traditional component libraries distributed as npm packages; they are hard to customize. <code>shadcn/ui</code> is a collection of beautifully designed, accessible components that are copy-pasted directly into our source code. This gives us 100% control over the markup and styling while still benefiting from complex accessibility logic provided by Radix UI.</p>
+<div class="question-box">15. How did you ensure the application is accessible (a11y)?</div>
+<p class="answer-text">By using Radix UI primitives (via shadcn/ui), our interactive elements automatically support keyboard navigation (Tab, Enter, Space), screen reader announcements (ARIA attributes), and focus trapping inside modals. We also used Tailwind to ensure high color contrast ratios for readability.</p>
+<h2>Section D: State Management &amp; Data Flow</h2>
+<div class="question-box">16. How is the global Language state managed in your app?</div>
+<p class="answer-text">We used the React Context API. We created a <code>LanguageContext</code> that holds the current language state and a function to update it. We wrapped our entire <code>App</code> in the <code>&lt;LanguageProvider&gt;</code>. This allows any deeply nested component (like a button deep inside the Tracker) to access the current language without needing to pass the prop down through every intermediate component (preventing &quot;prop drilling&quot;).</p>
+<div class="question-box">17. What is &quot;Prop Drilling&quot; and how did you avoid it?</div>
+<p class="answer-text">Prop drilling occurs when you pass data from a top-level component down through multiple layers of intermediate components that don&#39;t need the data, just to reach a deeply nested child that does. We avoided this by using the Context API for global UI state and React Query for server data state.</p>
+<div class="question-box">18. Explain the component lifecycle in React hooks.</div>
+<p class="answer-text">With hooks, the lifecycle is managed primarily by <code>useEffect</code>. </p>
+<ul>
+<li><strong>Mounting:</strong> Code inside <code>useEffect</code> with an empty dependency array <code>[]</code> runs once when the component appears.</li>
+<li><strong>Updating:</strong> Code inside <code>useEffect</code> with variables in the dependency array <code>[someVar]</code> runs whenever those variables change.</li>
+<li><strong>Unmounting:</strong> If the <code>useEffect</code> returns a function, that cleanup function runs when the component is removed from the screen (e.g., used to clear a timer).</li>
+</ul>
+<h2>Section E: Database, APIs, &amp; Integrations</h2>
+<div class="question-box">19. What is Supabase and why use it instead of Firebase?</div>
+<p class="answer-text">Supabase is an open-source Firebase alternative. We chose it because it is built on top of a standard, relational PostgreSQL database, whereas Firebase uses a proprietary NoSQL database. PostgreSQL allows for complex relational queries, strict data integrity, and no vendor lock-in.</p>
+<div class="question-box">20. Explain what Row Level Security (RLS) is in Supabase.</div>
+<p class="answer-text">RLS is a PostgreSQL feature that allows us to write policies determining which users can read or write which rows of data. Instead of writing a complex Node.js backend to check if a user owns a specific health log, we write a database policy: <code>auth.uid() = user_id</code>. This means the database itself securely rejects unauthorized queries, allowing our frontend to safely talk directly to the database.</p>
+<div class="question-box">21. How did you handle OCR in the Medical Report Analyzer?</div>
+<p class="answer-text">We used <code>tesseract.js</code>, a WebAssembly port of the Tesseract OCR engine. When an image is uploaded, we initialize a web worker thread so the heavy image processing doesn&#39;t freeze the UI. The engine scans the pixels, recognizes the text, and returns a raw string.</p>
+<div class="question-box">22. How did you integrate the Google Gemini API?</div>
+<p class="answer-text">We implemented a dedicated service file (<code>geminiService.ts</code>). It takes the user&#39;s input, formats it into a specific prompt string, and makes an HTTP POST request to the Google Generative Language API endpoint (<code>v1/models/gemini-pro:generateContent</code>). We pass the API key securely via an environment variable.</p>
+<div class="question-box">23. How do you force the Gemini AI to return structured JSON instead of a conversational paragraph?</div>
+<p class="answer-text">Through strict Prompt Engineering. In the prompt, we explicitly state: &quot;Format your response as JSON with the following structure...&quot; We then provide the exact JSON keys required. Because LLMs sometimes wrap JSON in markdown blocks (e.g., ```json), we use a Regular Expression (<code>/\{[\s\S]*\}/</code>) on the response to extract only the JSON object before calling <code>JSON.parse()</code>.</p>
+<div class="question-box">24. What happens if the Gemini API goes down or returns a 500 error?</div>
+<p class="answer-text">Our <code>geminiService.ts</code> is wrapped in a <code>try...catch</code> block. If the <code>fetch</code> request fails, or if the JSON parsing fails, the <code>catch</code> block intercepts the error. Instead of crashing the app, it returns a hardcoded &quot;fallback&quot; JSON object containing a polite error message (e.g., &quot;We couldn&#39;t analyze your report at this time&quot;). The UI renders this fallback gracefully.</p>
+<h2>Section F: Deployment &amp; DevOps</h2>
+<div class="question-box">25. What is Vite and how does it handle the build process?</div>
+<p class="answer-text">Vite is a build tool. When we run <code>npm run build</code>, Vite takes our React and TypeScript code, compiles the TypeScript into standard JavaScript, resolves all our <code>import</code> statements, minifies the code (removes spaces/comments to reduce file size), and outputs highly optimized static assets (HTML, CSS, JS) into a <code>dist/</code> directory, ready to be hosted on any web server.</p>
+<div class="question-box">26. Explain what Code Splitting is and how it benefits this project.</div>
+<p class="answer-text">Code splitting is an optimization technique where our Javascript bundler (Rollup, via Vite) splits our application into multiple smaller chunks instead of one massive <code>bundle.js</code> file. For instance, the heavy <code>tesseract.js</code> library is only downloaded by the user when they navigate to the <code>/report-reader</code> page. This drastically reduces the initial load time of the application.</p>
+<div class="question-box">27. What are Environment Variables and why are they important?</div>
+<p class="answer-text">Environment variables are configuration values that live outside of the source code. In this project, we use a <code>.env</code> file to store our <code>VITE_SUPABASE_URL</code> and <code>GEMINI_API_KEY</code>. This is crucial for security. We add <code>.env</code> to our <code>.gitignore</code> file so that our secret keys are never pushed to public GitHub repositories, preventing attackers from stealing our database access or running up our API billing.</p>
+<div class="question-box">28. How would you deploy this application to production?</div>
+<p class="answer-text">Since this is a static Single Page Application (SPA) that relies on external APIs, it can be deployed to a CDN-based host like Vercel, Netlify, or AWS Amplify. We connect our GitHub repository to Vercel, define the build command (<code>npm run build</code>), and input our environment variables in the Vercel dashboard. Vercel automatically builds and deploys the app globally on their edge network every time we push code to the <code>main</code> branch.</p>
+<div class="question-box">29. What is a Progressive Web App (PWA) and how could you upgrade HealthPedia-Verse to be one?</div>
+<p class="answer-text">A PWA is a web application that acts like a native mobile app. It can be installed on the home screen and work offline. To upgrade HealthPedia-Verse, we would need to add a <code>manifest.json</code> file (to define app icons and colors) and implement a Service Worker. The Service Worker would intercept network requests and cache our HTML/CSS/JS files and some API responses so the app could load even without an internet connection.</p>
+<div class="question-box">30. How do you manage technical debt in a project of this size?</div>
+<p class="answer-text">By maintaining strict architectural boundaries. We separate UI components from business logic (services) and state management. We enforce coding standards using ESLint and Prettier. Furthermore, using TypeScript ensures that as the project grows and APIs change, the compiler will flag any broken interfaces immediately, preventing technical debt from accumulating into runtime errors.</p>
+
+</body>
+</html>
